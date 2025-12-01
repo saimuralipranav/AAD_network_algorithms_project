@@ -3,7 +3,6 @@
 Benchmarking suite for max-flow algorithms with varied graph topologies and capacity distributions.
 
 ## Algorithms
-- **Ford-Fulkerson** (DFS-based)
 - **Edmonds-Karp** (BFS-based)
 - **Dinic's Algorithm** (Level graph + blocking flow)
 - **Push-Relabel** (Preflow-push)
@@ -121,3 +120,4 @@ u v residual_capacity
 - `best_algorithms_per_capacity.csv` - Best algorithm per capacity type
 - `correctness_summary.csv` - Correctness verification
 - `scalability_plots/` - Visualization plots
+- `python_analysis/plots` - Bar graphs and Heatmaps for diff algos and diff types 

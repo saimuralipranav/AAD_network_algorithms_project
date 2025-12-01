@@ -1,0 +1,57 @@
+
+# vscode
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.mypy_cache/
+.pytest_cache/
+venv/
+env/
+.venv/
+env.bak/
+pip-wheel-metadata/
+dist/
+build/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+# Ignore generated notebook outputs/plots
+python_analysis/plots/
+scalability_plots/
+plots/
+
+# C/C++ build artifacts
+bin/
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dylib
+
+# Results, generated CSVs and temporary files
+results.csv
+avg_runtimes.csv
+best_algorithms_per_type.csv
+best_algorithms_per_capacity.csv
+correctness_summary.csv
+tmp_graph_*.txt
+*.res
+
+# Logs and misc
+*.log
+.cache/
+
+# PowerShell build output (Windows)
+*.ps1.xml
+
+# Project-specific: ignore any large dataset folders created during runs
+datasets/graphs/*/*.in
+datasets/graphs/manifest.json

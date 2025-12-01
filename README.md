@@ -80,35 +80,86 @@ The generator supports five main topologies (as specified):
 
 Each graph file produced is saved to `datasets/graphs/<graph_type>/graph_<id>.in` in the unified input format.
 
-**Node / Size Ranges (exact)**
-The generator uses the following exact node ranges for each graph type and size class.
+**Generation Modes**
 
-- Sparse ER
-	- Small: `n = 100, 150, 200`
-	- Medium: `n = 400, 600, 800`
-	- Large: `n = 1000, 1500, 2000`
+The generator supports five modes with different graph counts:
 
-- Dense ER (for each p ∈ {0.1,0.2,0.3})
-	- Small: `n = 100, 150`
-	- Medium: `n = 300, 400`
-	- Large: `n = 600, 800, 1000`
+| Mode | Graphs | Algorithm Runs | Est. Time | Command |
+|------|--------|----------------|-----------|---------|
+| `demo` | 35 | 140 | ~5 min | `--mode demo` |
+| `quick` | 70 | 280 | ~15-20 min | `--mode quick` |
+| `medium` | 140 | 560 | ~25-35 min | `--mode medium` |
+| `large` | 210 | 840 | ~40-50 min | `--mode large` |
+| `full` | 700 | 2800 | 2-4 hours | `--mode full` |
 
-- Grid
-	- Small: `10×10`, `15×15`
-	- Medium: `20×20`, `30×30`
-	- Large: `40×40`, `50×50`
+### Large Mode (`--mode large`) — Recommended for comprehensive analysis
+**210 graphs total** with the following breakdown:
 
-- Layered DAG (notation: layers × nodes-per-layer)
-	- Small: `(5×20)`, `(5×40)`
-	- Medium: `(10×40)`, `(10×80)`
-	- Large: `(20×50)`, `(20×100)`
+**By Graph Type (30 each):**
+| Graph Type | Count |
+|------------|-------|
+| sparse_er | 30 |
+| dense_er_0.1 | 30 |
+| dense_er_0.2 | 30 |
+| dense_er_0.3 | 30 |
+| grid | 30 |
+| layered | 30 |
+| path | 30 |
 
-- Path-like
-	- Small: `n = 100, 200`
-	- Medium: `n = 1000, 2000`
-	- Large: `n = 10000, 20000, 50000`
+**By Size Class (70 each):**
+| Size Class | Count |
+|------------|-------|
+| small | 70 |
+| medium | 70 |
+| large | 70 |
 
-For full experimental coverage the plan is to produce, for each (graph type × capacity type): 6 small + 7 medium + 7 large = 20 graphs. With 5 graph types × 5 capacity types that totals 500 graphs. The current `dataset_generator.py` supports demo and full modes and wiring exact size pools.
+**By Capacity Type (42 each):**
+| Capacity Type | Count |
+|---------------|-------|
+| A (Uniform small) | 42 |
+| B (Uniform large) | 42 |
+| C (Wide range) | 42 |
+| D (Heavy-tailed) | 42 |
+| E (Binary) | 42 |
+
+**Node Sizes for Large Mode:**
+| Graph Type | Small | Medium | Large |
+|------------|-------|--------|-------|
+| Sparse ER | n = 50, 75 | n = 150, 200 | n = 225, 300 |
+| Dense ER 0.1 | n = 50, 75 | n = 100, 150 | n = 150, 225 |
+| Dense ER 0.2 | n = 40, 60 | n = 80, 100 | n = 120, 150 |
+| Dense ER 0.3 | n = 30, 50 | n = 60, 80 | n = 90, 120 |
+| Grid | 8×8, 10×10 | 12×12, 15×15 | 18×18, 22×22 |
+| Layered DAG | 4×15, 5×20 | 6×25, 8×30 | 9×37, 12×45 |
+| Path | n = 50, 100 | n = 200, 500 | n = 300, 750 |
+
+### Quick Mode (`--mode quick`) — Fast runs
+70 graphs total (7 graph types × 5 capacity types × 2 sizes = 70)
+
+| Graph Type | Small | Medium |
+|------------|-------|--------|
+| Sparse ER | n = 50, 75 | n = 150, 200 |
+| Dense ER 0.1 | n = 50, 75 | n = 100, 150 |
+| Dense ER 0.2 | n = 40, 60 | n = 80, 100 |
+| Dense ER 0.3 | n = 30, 50 | n = 60, 80 |
+| Grid | 8×8, 10×10 | 12×12, 15×15 |
+| Layered DAG | 4×15, 5×20 | 6×25, 8×30 |
+| Path | n = 50, 100 | n = 200, 500 |
+
+### Medium Mode (`--mode medium`)
+140 graphs total (7 graph types × 5 capacity types × 4 sizes = 140)
+- 2 small + 2 medium graphs per (graph_type, capacity_type) combination
+
+### Full Mode (`--mode full`) — Exhaustive benchmarking
+700 graphs total (7 graph types × 5 capacity types × 20 graphs)
+
+| Graph Type | Small | Medium | Large |
+|------------|-------|--------|-------|
+| Sparse ER | n = 100, 150, 200 | n = 400, 600, 800 | n = 1000, 1500, 2000 |
+| Dense ER (0.1/0.2/0.3) | n = 100, 150 | n = 300, 400 | n = 600, 800, 1000 |
+| Grid | 10×10, 15×15 | 20×20, 30×30 | 40×40, 50×50 |
+| Layered DAG | 5×20, 5×40 | 10×40, 10×80 | 20×50, 20×100 |
+| Path | n = 100, 200 | n = 1000, 2000 | n = 10000, 20000, 50000 |
 
 **Capacity Types (exact distributions)**
 Each graph is annotated with one of five capacity types. These are encoded in the generator as types `A`, `B`, `C`, `D`, `E`.
@@ -148,19 +199,38 @@ g++ -O2 -std=c++17 src/mincut_extractor.cpp -o bin/mincut_extractor
 ```
 
 **How to generate datasets**
-- Quick demo (small number of graphs):
+
+- **Large mode (recommended, 210 graphs, ~40-50 min):**
+
+```bash
+python3 dataset_generator.py --mode large --workers 4 --timeout 120
+```
+
+- Medium mode (140 graphs, ~25-35 min):
+
+```bash
+python3 dataset_generator.py --mode medium --workers 4 --timeout 120
+```
+
+- Quick mode (70 graphs, ~15-20 min):
+
+```bash
+python3 dataset_generator.py --mode quick --workers 4 --timeout 120
+```
+
+- Demo (tiny, 35 graphs, ~5 min):
 
 ```bash
 python3 dataset_generator.py --mode demo --workers 4 --timeout 60
 ```
 
-- Full dataset (may be time-consuming):
+- Full dataset (700 graphs, 2-4 hours):
 
 ```bash
 python3 dataset_generator.py --mode full --workers 8 --timeout 300
 ```
 
-- Output: per-graph files in `datasets/graphs/<graph_type>/`, aggregated dataset file `datasets_full.txt` (or `datasets_demo.txt`) and `datasets/graphs/manifest.json`.
+- Output: per-graph files in `datasets/graphs/<graph_type>/`, aggregated dataset file `datasets_<mode>.txt` and `datasets/graphs/manifest.json`.
 
 **How to run algorithms (benchmark runner)**
 - Use the runner that reads the manifest and runs all algorithms for each graph:

@@ -1,0 +1,8 @@
+graph_type,algorithm_name,runtime_ms
+dense_er_0.1,dinic,3.914419066586561
+dense_er_0.2,dinic,3.7754697333336176
+dense_er_0.3,dinic,3.455130766663691
+grid,ford_fulkerson,2.6233088999561005
+layered,dinic,5.903405433339988
+path,edmonds_karp,2.624448333366066
+sparse_er,edmonds_karp,2.8628745666537725

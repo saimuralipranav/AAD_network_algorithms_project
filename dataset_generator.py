@@ -276,14 +276,16 @@ def main():
     random.seed(12345)
     import argparse
     parser = argparse.ArgumentParser(description='Dataset generator for maxflow benchmarking')
-    parser.add_argument('--mode', choices=['demo','full'], default='demo', help='demo: small test run; full: generate full spec (500 graphs)')
-    parser.add_argument('--workers', type=int, default=8, help='number of worker processes')
-    parser.add_argument('--timeout', type=int, default=300, help='per-subprocess timeout (seconds)')
+    parser.add_argument('--mode', choices=['demo','quick','medium','large','full'], default='quick', help='demo: 35; quick: 70; medium: 140; large: 210; full: 700 graphs')
+    parser.add_argument('--workers', type=int, default=4, help='number of worker processes')
+    parser.add_argument('--timeout', type=int, default=120, help='per-subprocess timeout (seconds)')
     args = parser.parse_args()
 
     cap_types = ['A','B','C','D','E']
-    # Define exact size pools per spec
-    size_pools = {
+
+    # ============ SIZE POOLS (full mode) ============
+    # These are the original large node counts for full exhaustive runs
+    size_pools_full = {
         'sparse_er': {
             'small': [100,150,200],
             'medium': [400,600,800],
@@ -321,18 +323,120 @@ def main():
         }
     }
 
+    # ============ SIZE POOLS (quick mode) ============
+    # Smaller node counts to ensure algorithms finish quickly
+    # Target: all 4 algorithms run on each graph in < 30s average
+    size_pools_quick = {
+        'sparse_er': {
+            'small': [50, 75],
+            'medium': [150, 200],
+        },
+        'dense_er_0.1': {
+            'small': [50, 75],
+            'medium': [100, 150],
+        },
+        'dense_er_0.2': {
+            'small': [40, 60],
+            'medium': [80, 100],
+        },
+        'dense_er_0.3': {
+            'small': [30, 50],
+            'medium': [60, 80],
+        },
+        'grid': {
+            'small': [(8,8), (10,10)],
+            'medium': [(12,12), (15,15)],
+        },
+        'layered': {
+            'small': [(4,15), (5,20)],
+            'medium': [(6,25), (8,30)],
+        },
+        'path': {
+            'small': [50, 100],
+            'medium': [200, 500],
+        }
+    }
+
     specs = []
     gid = 0
+
     if args.mode == 'demo':
-        # small quick demo (same as previous behavior)
+        # Tiny demo: 1 graph per (graph_type, capacity_type) = 7 × 5 = 35 graphs
         for g in ['sparse_er','dense_er_0.1','dense_er_0.2','dense_er_0.3','grid','layered','path']:
             for c in cap_types:
-                for i in range(3):
-                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'demo','size_param':100,'timeout':args.timeout})
-                    gid += 1
-    else:
-        # full generation per exact specification: for each graph type × capacity type create 6 small,7 medium,7 large
+                specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'demo','size_param':50,'timeout':args.timeout})
+                gid += 1
+
+    elif args.mode == 'quick':
+        # Quick mode: 70 graphs total, fast run (~15-20 min)
+        # For each graph type × capacity type: 1 small + 1 medium = 2 graphs
+        # 7 graph types × 5 capacity types × 2 = 70 graphs
         graph_types = ['sparse_er','dense_er_0.1','dense_er_0.2','dense_er_0.3','grid','layered','path']
+        for g in graph_types:
+            pools = size_pools_quick[g]
+            for c in cap_types:
+                # 1 small graph
+                size_param = random.choice(pools['small'])
+                specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'small','size_param':size_param,'timeout':args.timeout})
+                gid += 1
+                # 1 medium graph
+                size_param = random.choice(pools['medium'])
+                specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'medium','size_param':size_param,'timeout':args.timeout})
+                gid += 1
+
+    elif args.mode == 'medium':
+        # Medium mode: 140 graphs total, better for analysis (~25-35 min)
+        # For each graph type × capacity type: 2 small + 2 medium = 4 graphs
+        # 7 graph types × 5 capacity types × 4 = 140 graphs
+        graph_types = ['sparse_er','dense_er_0.1','dense_er_0.2','dense_er_0.3','grid','layered','path']
+        for g in graph_types:
+            pools = size_pools_quick[g]
+            for c in cap_types:
+                # 2 small graphs
+                for _ in range(2):
+                    size_param = random.choice(pools['small'])
+                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'small','size_param':size_param,'timeout':args.timeout})
+                    gid += 1
+                # 2 medium graphs
+                for _ in range(2):
+                    size_param = random.choice(pools['medium'])
+                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'medium','size_param':size_param,'timeout':args.timeout})
+                    gid += 1
+
+    elif args.mode == 'large':
+        # Large mode: 210 graphs total (~40-50 min)
+        # For each graph type × capacity type: 2 small + 2 medium + 2 large = 6 graphs
+        # 7 graph types × 5 capacity types × 6 = 210 graphs
+        graph_types = ['sparse_er','dense_er_0.1','dense_er_0.2','dense_er_0.3','grid','layered','path']
+        for g in graph_types:
+            pools = size_pools_quick[g]
+            for c in cap_types:
+                # 2 small graphs
+                for _ in range(2):
+                    size_param = random.choice(pools['small'])
+                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'small','size_param':size_param,'timeout':args.timeout})
+                    gid += 1
+                # 2 medium graphs
+                for _ in range(2):
+                    size_param = random.choice(pools['medium'])
+                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'medium','size_param':size_param,'timeout':args.timeout})
+                    gid += 1
+                # 2 large graphs (use medium pools with larger sizes)
+                for _ in range(2):
+                    size_param = random.choice(pools['medium'])
+                    # Increase size for large class
+                    if isinstance(size_param, tuple):
+                        size_param = (int(size_param[0] * 1.5), int(size_param[1] * 1.5))
+                    else:
+                        size_param = int(size_param * 1.5)
+                    specs.append({'id':gid,'graph_type':g,'capacity_type':c,'size_class':'large','size_param':size_param,'timeout':args.timeout})
+                    gid += 1
+
+    else:
+        # Full mode: original exhaustive generation
+        # 7 graph types × 5 cap types × 20 graphs = 700 graphs
+        graph_types = ['sparse_er','dense_er_0.1','dense_er_0.2','dense_er_0.3','grid','layered','path']
+        size_pools = size_pools_full
         for g in graph_types:
             for c in cap_types:
                 # small: 6 graphs
@@ -360,7 +464,7 @@ def main():
     results = [r for r in results if r]
 
     # write aggregated output
-    outname = 'datasets_full.txt' if args.mode=='full' else 'datasets_demo.txt'
+    outname = f'datasets_{args.mode}.txt'
     outpath = os.path.join(ROOT, outname)
     write_dataset(outpath, results)
     print('Wrote dataset to', outpath)

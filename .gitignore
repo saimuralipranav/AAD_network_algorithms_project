@@ -49,9 +49,8 @@ tmp_graph_*.txt
 *.log
 .cache/
 
-# PowerShell build output (Windows)
-*.ps1.xml
-
+requirements.txt
 # Project-specific: ignore any large dataset folders created during runs
+datasets/
 datasets/graphs/*/*.in
 datasets/graphs/manifest.json

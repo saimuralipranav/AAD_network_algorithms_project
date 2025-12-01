@@ -95,6 +95,44 @@ make && python3 dataset_generator.py --mode large && python3 run_algorithms_clea
 - **layered**: Layered DAG
 - **path**: Simple directed path
 
+## Node Sizes & Ranges
+The generator uses a small/medium/large size classification per graph type. Below are the node sizes used by default for the **large** and **quick** modes (these values are encoded in `dataset_generator.py`).
+
+Large mode (recommended, 210 graphs — small/medium/large present for each type):
+
+| Graph Type | Small | Medium | Large |
+|------------|-------|--------|-------|
+| sparse_er | n = 50, 75 | n = 150, 200 | n = 225, 300 |
+| dense_er_0.1 | n = 50, 75 | n = 100, 150 | n = 150, 225 |
+| dense_er_0.2 | n = 40, 60 | n = 80, 100 | n = 120, 150 |
+| dense_er_0.3 | n = 30, 50 | n = 60, 80 | n = 90, 120 |
+| grid | 8×8, 10×10 | 12×12, 15×15 | 18×18, 22×22 |
+| layered | 4×15, 5×20 | 6×25, 8×30 | 9×37, 12×45 |
+| path | n = 50, 100 | n = 200, 500 | n = 300, 750 |
+
+Quick mode (70 graphs — smaller selection used for faster runs):
+
+| Graph Type | Small | Medium |
+|------------|-------|--------|
+| sparse_er | n = 50, 75 | n = 150, 200 |
+| dense_er_0.1 | n = 50, 75 | n = 100, 150 |
+| dense_er_0.2 | n = 40, 60 | n = 80, 100 |
+| dense_er_0.3 | n = 30, 50 | n = 60, 80 |
+| grid | 8×8, 10×10 | 12×12, 15×15 |
+| layered | 4×15, 5×20 | 6×25, 8×30 |
+| path | n = 50, 100 | n = 200, 500 |
+
+Full mode (700 graphs) uses a broader range (examples below):
+
+| Graph Type | Example Sizes (small / medium / large)
+|------------|-------------------------------------|
+| sparse_er | n = 100,150,200 / 400,600,800 / 1000,1500,2000 |
+| dense_er | n = 100,150 / 300,400 / 600,800,1000 |
+| grid | 10×10,15×15 / 20×20,30×30 / 40×40,50×50 |
+| layered | 5×20,5×40 / 10×40,10×80 / 20×50,20×100 |
+| path | n = 100,200 / 1000,2000 / 10000,20000,50000 |
+
+
 ## Capacity Types
 - **A**: Uniform small [1, 10]
 - **B**: Uniform large [10⁵, 10⁶]

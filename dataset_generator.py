@@ -49,23 +49,32 @@ def run_dinic_and_mincut(tmp_path, timeout=None):
             residual_lines.append(line.strip())
     # write residual to temp file for extractor
     res_tmp = tmp_path + '.res'
-    with open(res_tmp,'w') as f:
-        # need to give extractor format: n\ns t\nk\nlist
-        with open(tmp_path,'r') as g:
-            header = [next(g).strip(), next(g).strip()]
-        n = header[0].split()[0]
-        st = header[1]
-        f.write(n + '\n')
-        f.write(st + '\n')
-        f.write(str(len(residual_lines)) + '\n')
-        for l in residual_lines:
-            f.write(l + '\n')
-    # run extractor
     try:
-        p2 = subprocess.run([extractor], input=open(res_tmp,'rb').read(), stdout=subprocess.PIPE, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        raise RuntimeError('mincut_extractor timed out')
-    out2 = p2.stdout.decode()
+        # need to give extractor format: n\ns t\nk\nlist
+        with open(res_tmp, 'w') as f:
+            with open(tmp_path, 'r') as g:
+                header = [next(g).strip(), next(g).strip()]
+            n = header[0].split()[0]
+            st = header[1]
+            f.write(n + '\n')
+            f.write(st + '\n')
+            f.write(str(len(residual_lines)) + '\n')
+            for l in residual_lines:
+                f.write(l + '\n')
+
+        # run extractor
+        try:
+            p2 = subprocess.run([extractor], input=open(res_tmp, 'rb').read(), stdout=subprocess.PIPE, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError('mincut_extractor timed out')
+        out2 = p2.stdout.decode()
+    finally:
+        # cleanup residual temp file if it was created
+        try:
+            if os.path.exists(res_tmp):
+                os.remove(res_tmp)
+        except Exception:
+            pass
     # parse mincut value and edges
     mincut = None
     cut_edges = []
@@ -223,6 +232,7 @@ def worker_task(spec):
         f.write(f"{s} {t}\n")
         for (u,v,c) in edges:
             f.write(f"{u} {v} {c}\n")
+
     # also save the generated graph in unified input format into datasets/graphs/<graph_type>/
     safe_gtype = gtype.replace('/', '_')
     per_dir = os.path.join(GRAPHS_DIR, safe_gtype)
@@ -233,24 +243,34 @@ def worker_task(spec):
         pg.write(f"{s} {t}\n")
         for (u,v,c) in edges:
             pg.write(f"{u} {v} {c}\n")
+
     # attempt dinic/mincut with retries and timeout
     attempts = 3
     backoff = 1.0
     maxflow = None
     mincut = None
     cut_edges = []
-    for attempt in range(1, attempts+1):
+
+    try:
+        for attempt in range(1, attempts+1):
+            try:
+                maxflow, mincut, cut_edges = run_dinic_and_mincut(tmp, timeout=timeout)
+                break
+            except Exception as e:
+                print(f"Attempt {attempt} failed for graph {gid}: {e}")
+                if attempt == attempts:
+                    print(f"All {attempts} attempts failed for graph {gid}, skipping this graph.")
+                    return None
+                time.sleep(backoff)
+                backoff *= 2
+        return {'id':gid,'n':nn,'m':len(edges),'graph_type':gtype,'capacity_type':ctype,'size_class':size_class,'s':s,'t':t,'edges':edges,'maxflow':maxflow,'mincut':mincut,'mincut_edges':cut_edges}
+    finally:
+        # ensure temporary graph file is removed
         try:
-            maxflow, mincut, cut_edges = run_dinic_and_mincut(tmp, timeout=timeout)
-            break
-        except Exception as e:
-            print(f"Attempt {attempt} failed for graph {gid}: {e}")
-            if attempt == attempts:
-                print(f"All {attempts} attempts failed for graph {gid}, skipping this graph.")
-                return None
-            time.sleep(backoff)
-            backoff *= 2
-    return {'id':gid,'n':nn,'m':len(edges),'graph_type':gtype,'capacity_type':ctype,'size_class':size_class,'s':s,'t':t,'edges':edges,'maxflow':maxflow,'mincut':mincut,'mincut_edges':cut_edges}
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        except Exception:
+            pass
 
 def main():
     random.seed(12345)

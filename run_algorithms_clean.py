@@ -60,7 +60,7 @@ def main():
     with open(args.manifest,'r') as f:
         manifest = json.load(f)
 
-    header = ['graph_path','graph_id','graph_type','capacity_type','size_class','algorithm_name','runtime_ms','computed_maxflow','correct']
+    header = ['graph_id','graph_type','capacity_type','size_class','algorithm_name','runtime_ms','computed_maxflow','correct']
     rows = []
 
     for relpath, meta in manifest.items():
@@ -94,7 +94,7 @@ def main():
                     correct = 1 if int(computed)==int(true_max) else 0
                 except:
                     correct = 0
-            rows.append([abs_graph, graph_id, meta.get('graph_type'), meta.get('capacity_type'), meta.get('size_class'), algname, runtime_ms, computed if computed is not None else '', correct])
+            rows.append([ graph_id, meta.get('graph_type'), meta.get('capacity_type'), meta.get('size_class'), algname, runtime_ms, computed if computed is not None else '', correct])
 
     with open(args.out,'w',newline='') as outf:
         w = csv.writer(outf)

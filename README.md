@@ -20,14 +20,16 @@ python_analysis/        # Jupyter notebook for analysis
 ## Quick Start
 
 ```bash
-# 1. Build
+# 1. Build executables
 make
 
-# 2. Setup Python environment
-python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+# 2. Setup Python environment (one-time setup)
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 
-# 3. Generate graphs + Run benchmarks + Analyze (choose one mode)
-python3 dataset_generator.py --mode quick && python3 run_algorithms_clean.py --manifest datasets/graphs/manifest.json --out results.csv --timeout 60 && python3 analyze_results.py
+# 3. Run full pipeline (generate + benchmark + analyze)
+source venv/bin/activate && python3 dataset_generator.py --mode large && python3 run_algorithms_clean.py --manifest datasets/graphs/manifest.json --out results.csv --timeout 120 && python3 analyze_results.py
 ```
 
 ## Generation Modes
@@ -50,30 +52,35 @@ make clean              # Remove compiled binaries
 
 ### Generate Datasets
 ```bash
+source venv/bin/activate
 python3 dataset_generator.py --mode large
 ```
 
 ### Run Benchmarks
 ```bash
+source venv/bin/activate
 python3 run_algorithms_clean.py --manifest datasets/graphs/manifest.json --out results.csv --timeout 120
 ```
 
 ### Analyze Results
 ```bash
+source venv/bin/activate
 python3 analyze_results.py
 ```
 
 ### Clean Commands
 ```bash
-make clean                                              # Remove binaries
-rm -rf datasets/graphs/*/*.in datasets/graphs/manifest.json   # Remove generated graphs
-rm -f results.csv *.csv                                 # Remove result CSVs
-rm -rf scalability_plots/*                              # Remove plots
-rm -rf datasets/graphs/*/*.in datasets/graphs/manifest.json results.csv scalability_plots/* *.csv   # Remove all generated data
+make clean                                                                      # Remove binaries
+make clean-data                                                                 # Remove generated graphs
+make clean-results                                                              # Remove CSVs and plots
+make clean-all                                                                  # Remove all generated data
 ```
 
 ### Full Pipeline (Single Command)
 ```bash
+# Activate venv first
+source venv/bin/activate
+
 # Quick run (~15-20 min)
 make && python3 dataset_generator.py --mode quick && python3 run_algorithms_clean.py --manifest datasets/graphs/manifest.json --out results.csv --timeout 60 && python3 analyze_results.py
 
@@ -118,6 +125,13 @@ u v residual_capacity
 - `avg_runtimes.csv` - Average runtime per algorithm
 - `best_algorithms_per_type.csv` - Best algorithm per graph type
 - `best_algorithms_per_capacity.csv` - Best algorithm per capacity type
+- `correctness_summary.csv` - Correctness verification
+- `scalability_plots/` - Bar charts and heatmaps
+
+## Requirements
+- g++ (C++17)
+- Python 3.8+
+- pandas, matplotlib, seaborn (installed via `pip install -r requirements.txt`)
 - `correctness_summary.csv` - Correctness verification
 - `scalability_plots/` - Visualization plots
 - `python_analysis/plots` - Bar graphs and Heatmaps for diff algos and diff types 

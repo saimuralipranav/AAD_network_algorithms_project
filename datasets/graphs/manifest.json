@@ -5,11 +5,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 50,
-    "m": 167,
+    "m": 155,
     "s": 0,
     "t": 49,
-    "maxflow": 4,
-    "mincut": 61
+    "maxflow": 10,
+    "mincut": 40
   },
   "graphs/sparse_er/graph_0.in": {
     "id": 0,
@@ -17,23 +17,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 75,
-    "m": 209,
+    "m": 244,
     "s": 0,
     "t": 74,
-    "maxflow": 15,
-    "mincut": 43
-  },
-  "graphs/sparse_er/graph_3.in": {
-    "id": 3,
-    "graph_type": "sparse_er",
-    "capacity_type": "A",
-    "size_class": "medium",
-    "n": 200,
-    "m": 613,
-    "s": 0,
-    "t": 199,
-    "maxflow": 15,
-    "mincut": 162
+    "maxflow": 17,
+    "mincut": 44
   },
   "graphs/sparse_er/graph_2.in": {
     "id": 2,
@@ -41,11 +29,23 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 200,
-    "m": 580,
+    "m": 585,
     "s": 0,
     "t": 199,
-    "maxflow": 6,
-    "mincut": 118
+    "maxflow": 5,
+    "mincut": 60
+  },
+  "graphs/sparse_er/graph_3.in": {
+    "id": 3,
+    "graph_type": "sparse_er",
+    "capacity_type": "A",
+    "size_class": "medium",
+    "n": 200,
+    "m": 569,
+    "s": 0,
+    "t": 199,
+    "maxflow": 1,
+    "mincut": 93
   },
   "graphs/sparse_er/graph_4.in": {
     "id": 4,
@@ -53,23 +53,11 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 225,
-    "m": 639,
+    "m": 669,
     "s": 0,
     "t": 224,
-    "maxflow": 14,
-    "mincut": 12
-  },
-  "graphs/sparse_er/graph_6.in": {
-    "id": 6,
-    "graph_type": "sparse_er",
-    "capacity_type": "B",
-    "size_class": "small",
-    "n": 75,
-    "m": 238,
-    "s": 0,
-    "t": 74,
-    "maxflow": 0,
-    "mincut": 2439001
+    "maxflow": 7,
+    "mincut": 19
   },
   "graphs/sparse_er/graph_7.in": {
     "id": 7,
@@ -77,11 +65,23 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 50,
-    "m": 164,
+    "m": 134,
     "s": 0,
     "t": 49,
-    "maxflow": 867938,
-    "mincut": 2607916
+    "maxflow": 559711,
+    "mincut": 1327783
+  },
+  "graphs/sparse_er/graph_6.in": {
+    "id": 6,
+    "graph_type": "sparse_er",
+    "capacity_type": "B",
+    "size_class": "small",
+    "n": 75,
+    "m": 235,
+    "s": 0,
+    "t": 74,
+    "maxflow": 493801,
+    "mincut": 493801
   },
   "graphs/sparse_er/graph_5.in": {
     "id": 5,
@@ -89,23 +89,11 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 300,
-    "m": 992,
+    "m": 894,
     "s": 0,
     "t": 299,
-    "maxflow": 9,
-    "mincut": 184
-  },
-  "graphs/sparse_er/graph_8.in": {
-    "id": 8,
-    "graph_type": "sparse_er",
-    "capacity_type": "B",
-    "size_class": "medium",
-    "n": 200,
-    "m": 597,
-    "s": 0,
-    "t": 199,
-    "maxflow": 934624,
-    "mincut": 1526688
+    "maxflow": 5,
+    "mincut": 15
   },
   "graphs/sparse_er/graph_9.in": {
     "id": 9,
@@ -113,11 +101,23 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 150,
-    "m": 458,
+    "m": 451,
     "s": 0,
     "t": 149,
-    "maxflow": 1638064,
-    "mincut": 6538812
+    "maxflow": 884079,
+    "mincut": 13126029
+  },
+  "graphs/sparse_er/graph_8.in": {
+    "id": 8,
+    "graph_type": "sparse_er",
+    "capacity_type": "B",
+    "size_class": "medium",
+    "n": 200,
+    "m": 577,
+    "s": 0,
+    "t": 199,
+    "maxflow": 838410,
+    "mincut": 3392627
   },
   "graphs/sparse_er/graph_12.in": {
     "id": 12,
@@ -125,11 +125,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 50,
-    "m": 146,
+    "m": 160,
     "s": 0,
     "t": 49,
-    "maxflow": 0,
-    "mincut": 3194387
+    "maxflow": 1583702,
+    "mincut": 1213599
   },
   "graphs/sparse_er/graph_13.in": {
     "id": 13,
@@ -137,11 +137,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 50,
-    "m": 160,
+    "m": 144,
     "s": 0,
     "t": 49,
-    "maxflow": 677914,
-    "mincut": 2357651
+    "maxflow": 790734,
+    "mincut": 1587314
   },
   "graphs/sparse_er/graph_10.in": {
     "id": 10,
@@ -149,23 +149,11 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 300,
-    "m": 935,
+    "m": 886,
     "s": 0,
     "t": 299,
-    "maxflow": 1072401,
-    "mincut": 3138993
-  },
-  "graphs/sparse_er/graph_14.in": {
-    "id": 14,
-    "graph_type": "sparse_er",
-    "capacity_type": "C",
-    "size_class": "medium",
-    "n": 200,
-    "m": 631,
-    "s": 0,
-    "t": 199,
-    "maxflow": 43050,
-    "mincut": 20241861
+    "maxflow": 0,
+    "mincut": 24677367
   },
   "graphs/sparse_er/graph_15.in": {
     "id": 15,
@@ -173,11 +161,23 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 150,
-    "m": 421,
+    "m": 472,
     "s": 0,
     "t": 149,
-    "maxflow": 675166,
-    "mincut": 4905674
+    "maxflow": 1717115,
+    "mincut": 7621682
+  },
+  "graphs/sparse_er/graph_14.in": {
+    "id": 14,
+    "graph_type": "sparse_er",
+    "capacity_type": "C",
+    "size_class": "medium",
+    "n": 200,
+    "m": 522,
+    "s": 0,
+    "t": 199,
+    "maxflow": 46391,
+    "mincut": 1144744
   },
   "graphs/sparse_er/graph_11.in": {
     "id": 11,
@@ -185,11 +185,11 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 300,
-    "m": 874,
+    "m": 889,
     "s": 0,
     "t": 299,
-    "maxflow": 0,
-    "mincut": 31575561
+    "maxflow": 1610049,
+    "mincut": 16141544
   },
   "graphs/sparse_er/graph_18.in": {
     "id": 18,
@@ -197,11 +197,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 50,
-    "m": 133,
+    "m": 150,
     "s": 0,
     "t": 49,
-    "maxflow": 294,
-    "mincut": 298
+    "maxflow": 14,
+    "mincut": 1519
   },
   "graphs/sparse_er/graph_19.in": {
     "id": 19,
@@ -209,11 +209,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 50,
-    "m": 154,
+    "m": 150,
     "s": 0,
     "t": 49,
-    "maxflow": 12,
-    "mincut": 237
+    "maxflow": 0,
+    "mincut": 19
   },
   "graphs/sparse_er/graph_17.in": {
     "id": 17,
@@ -221,11 +221,11 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 225,
-    "m": 638,
+    "m": 645,
     "s": 0,
     "t": 224,
-    "maxflow": 0,
-    "mincut": 16494351
+    "maxflow": 766304,
+    "mincut": 1534490
   },
   "graphs/sparse_er/graph_20.in": {
     "id": 20,
@@ -233,23 +233,11 @@
     "capacity_type": "D",
     "size_class": "medium",
     "n": 150,
-    "m": 470,
+    "m": 429,
     "s": 0,
     "t": 149,
-    "maxflow": 10,
-    "mincut": 3531
-  },
-  "graphs/sparse_er/graph_16.in": {
-    "id": 16,
-    "graph_type": "sparse_er",
-    "capacity_type": "C",
-    "size_class": "large",
-    "n": 300,
-    "m": 902,
-    "s": 0,
-    "t": 299,
-    "maxflow": 880077,
-    "mincut": 13033464
+    "maxflow": 6,
+    "mincut": 11
   },
   "graphs/sparse_er/graph_21.in": {
     "id": 21,
@@ -257,11 +245,23 @@
     "capacity_type": "D",
     "size_class": "medium",
     "n": 150,
-    "m": 465,
+    "m": 426,
     "s": 0,
     "t": 149,
     "maxflow": 0,
-    "mincut": 116
+    "mincut": 1596
+  },
+  "graphs/sparse_er/graph_16.in": {
+    "id": 16,
+    "graph_type": "sparse_er",
+    "capacity_type": "C",
+    "size_class": "large",
+    "n": 300,
+    "m": 914,
+    "s": 0,
+    "t": 299,
+    "maxflow": 1003144,
+    "mincut": 23896931
   },
   "graphs/sparse_er/graph_24.in": {
     "id": 24,
@@ -269,11 +269,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 50,
-    "m": 146,
+    "m": 148,
     "s": 0,
     "t": 49,
-    "maxflow": 1000000,
-    "mincut": 5000002
+    "maxflow": 1,
+    "mincut": 3000006
   },
   "graphs/sparse_er/graph_25.in": {
     "id": 25,
@@ -281,35 +281,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 75,
-    "m": 224,
+    "m": 244,
     "s": 0,
     "t": 74,
-    "maxflow": 1000002,
-    "mincut": 1000002
-  },
-  "graphs/sparse_er/graph_22.in": {
-    "id": 22,
-    "graph_type": "sparse_er",
-    "capacity_type": "D",
-    "size_class": "large",
-    "n": 300,
-    "m": 878,
-    "s": 0,
-    "t": 299,
-    "maxflow": 5,
-    "mincut": 974
-  },
-  "graphs/sparse_er/graph_27.in": {
-    "id": 27,
-    "graph_type": "sparse_er",
-    "capacity_type": "E",
-    "size_class": "medium",
-    "n": 150,
-    "m": 445,
-    "s": 0,
-    "t": 149,
-    "maxflow": 1000002,
-    "mincut": 10000011
+    "maxflow": 0,
+    "mincut": 1000000
   },
   "graphs/sparse_er/graph_23.in": {
     "id": 23,
@@ -317,11 +293,35 @@
     "capacity_type": "D",
     "size_class": "large",
     "n": 300,
-    "m": 927,
+    "m": 911,
     "s": 0,
     "t": 299,
-    "maxflow": 25,
-    "mincut": 6173
+    "maxflow": 5,
+    "mincut": 10
+  },
+  "graphs/sparse_er/graph_22.in": {
+    "id": 22,
+    "graph_type": "sparse_er",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 300,
+    "m": 909,
+    "s": 0,
+    "t": 299,
+    "maxflow": 0,
+    "mincut": 2073
+  },
+  "graphs/sparse_er/graph_27.in": {
+    "id": 27,
+    "graph_type": "sparse_er",
+    "capacity_type": "E",
+    "size_class": "medium",
+    "n": 150,
+    "m": 474,
+    "s": 0,
+    "t": 149,
+    "maxflow": 1,
+    "mincut": 1000001
   },
   "graphs/sparse_er/graph_26.in": {
     "id": 26,
@@ -329,11 +329,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 200,
-    "m": 607,
+    "m": 590,
     "s": 0,
     "t": 199,
-    "maxflow": 18,
-    "mincut": 19000035
+    "maxflow": 2,
+    "mincut": 11000014
   },
   "graphs/dense_er_0.1/graph_30.in": {
     "id": 30,
@@ -341,11 +341,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 50,
-    "m": 263,
+    "m": 275,
     "s": 0,
     "t": 49,
-    "maxflow": 28,
-    "mincut": 58
+    "maxflow": 18,
+    "mincut": 44
   },
   "graphs/dense_er_0.1/graph_31.in": {
     "id": 31,
@@ -353,11 +353,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 50,
-    "m": 256,
+    "m": 234,
     "s": 0,
     "t": 49,
-    "maxflow": 23,
-    "mincut": 27
+    "maxflow": 16,
+    "mincut": 70
   },
   "graphs/sparse_er/graph_29.in": {
     "id": 29,
@@ -365,23 +365,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 225,
-    "m": 661,
+    "m": 643,
     "s": 0,
     "t": 224,
-    "maxflow": 2,
-    "mincut": 3000003
-  },
-  "graphs/sparse_er/graph_28.in": {
-    "id": 28,
-    "graph_type": "sparse_er",
-    "capacity_type": "E",
-    "size_class": "large",
-    "n": 300,
-    "m": 891,
-    "s": 0,
-    "t": 299,
-    "maxflow": 1,
-    "mincut": 1000002
+    "maxflow": 0,
+    "mincut": 1
   },
   "graphs/dense_er_0.1/graph_32.in": {
     "id": 32,
@@ -389,11 +377,23 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 100,
-    "m": 1047,
+    "m": 936,
     "s": 0,
     "t": 99,
-    "maxflow": 75,
-    "mincut": 116
+    "maxflow": 48,
+    "mincut": 113
+  },
+  "graphs/sparse_er/graph_28.in": {
+    "id": 28,
+    "graph_type": "sparse_er",
+    "capacity_type": "E",
+    "size_class": "large",
+    "n": 300,
+    "m": 860,
+    "s": 0,
+    "t": 299,
+    "maxflow": 3,
+    "mincut": 11000016
   },
   "graphs/dense_er_0.1/graph_36.in": {
     "id": 36,
@@ -401,11 +401,11 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 50,
-    "m": 229,
+    "m": 267,
     "s": 0,
     "t": 49,
-    "maxflow": 1710925,
-    "mincut": 6365568
+    "maxflow": 2678557,
+    "mincut": 6128926
   },
   "graphs/dense_er_0.1/graph_33.in": {
     "id": 33,
@@ -413,11 +413,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 150,
-    "m": 2211,
+    "m": 2178,
     "s": 0,
     "t": 149,
-    "maxflow": 70,
-    "mincut": 156
+    "maxflow": 72,
+    "mincut": 161
   },
   "graphs/dense_er_0.1/graph_37.in": {
     "id": 37,
@@ -425,11 +425,11 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 50,
-    "m": 238,
+    "m": 271,
     "s": 0,
     "t": 49,
-    "maxflow": 1901125,
-    "mincut": 6144516
+    "maxflow": 2331184,
+    "mincut": 6642544
   },
   "graphs/dense_er_0.1/graph_34.in": {
     "id": 34,
@@ -437,11 +437,11 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 150,
-    "m": 2335,
+    "m": 2200,
     "s": 0,
     "t": 149,
-    "maxflow": 114,
-    "mincut": 206
+    "maxflow": 58,
+    "mincut": 130
   },
   "graphs/dense_er_0.1/graph_39.in": {
     "id": 39,
@@ -449,35 +449,11 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 100,
-    "m": 1007,
+    "m": 1061,
     "s": 0,
     "t": 99,
-    "maxflow": 4708444,
-    "mincut": 12800695
-  },
-  "graphs/dense_er_0.1/graph_35.in": {
-    "id": 35,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "A",
-    "size_class": "large",
-    "n": 225,
-    "m": 5028,
-    "s": 0,
-    "t": 224,
-    "maxflow": 98,
-    "mincut": 214
-  },
-  "graphs/dense_er_0.1/graph_42.in": {
-    "id": 42,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "C",
-    "size_class": "small",
-    "n": 50,
-    "m": 234,
-    "s": 0,
-    "t": 49,
-    "maxflow": 1841507,
-    "mincut": 3659352
+    "maxflow": 6186864,
+    "mincut": 9813709
   },
   "graphs/dense_er_0.1/graph_38.in": {
     "id": 38,
@@ -485,11 +461,35 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 150,
-    "m": 2261,
+    "m": 2217,
     "s": 0,
     "t": 149,
-    "maxflow": 7164197,
-    "mincut": 19174112
+    "maxflow": 12062890,
+    "mincut": 19390570
+  },
+  "graphs/dense_er_0.1/graph_42.in": {
+    "id": 42,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "C",
+    "size_class": "small",
+    "n": 50,
+    "m": 261,
+    "s": 0,
+    "t": 49,
+    "maxflow": 2579729,
+    "mincut": 5861465
+  },
+  "graphs/dense_er_0.1/graph_35.in": {
+    "id": 35,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "A",
+    "size_class": "large",
+    "n": 225,
+    "m": 5093,
+    "s": 0,
+    "t": 224,
+    "maxflow": 109,
+    "mincut": 223
   },
   "graphs/dense_er_0.1/graph_43.in": {
     "id": 43,
@@ -497,11 +497,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 50,
-    "m": 247,
+    "m": 254,
     "s": 0,
     "t": 49,
-    "maxflow": 1048904,
-    "mincut": 2773029
+    "maxflow": 2382862,
+    "mincut": 5669270
   },
   "graphs/dense_er_0.1/graph_41.in": {
     "id": 41,
@@ -509,23 +509,11 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 150,
-    "m": 2225,
+    "m": 2244,
     "s": 0,
     "t": 149,
-    "maxflow": 5231908,
-    "mincut": 9651466
-  },
-  "graphs/dense_er_0.1/graph_45.in": {
-    "id": 45,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "C",
-    "size_class": "medium",
-    "n": 100,
-    "m": 989,
-    "s": 0,
-    "t": 99,
-    "maxflow": 4649956,
-    "mincut": 9251915
+    "maxflow": 4483552,
+    "mincut": 10307765
   },
   "graphs/dense_er_0.1/graph_40.in": {
     "id": 40,
@@ -533,11 +521,23 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 225,
-    "m": 5172,
+    "m": 4938,
     "s": 0,
     "t": 224,
-    "maxflow": 13056191,
-    "mincut": 19692155
+    "maxflow": 9360874,
+    "mincut": 24850087
+  },
+  "graphs/dense_er_0.1/graph_45.in": {
+    "id": 45,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "C",
+    "size_class": "medium",
+    "n": 100,
+    "m": 932,
+    "s": 0,
+    "t": 99,
+    "maxflow": 5439416,
+    "mincut": 8484705
   },
   "graphs/dense_er_0.1/graph_44.in": {
     "id": 44,
@@ -545,11 +545,11 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 150,
-    "m": 2201,
+    "m": 2173,
     "s": 0,
     "t": 149,
-    "maxflow": 7016691,
-    "mincut": 12770287
+    "maxflow": 7638355,
+    "mincut": 14018889
   },
   "graphs/dense_er_0.1/graph_48.in": {
     "id": 48,
@@ -557,11 +557,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 75,
-    "m": 561,
+    "m": 501,
     "s": 0,
     "t": 74,
-    "maxflow": 32,
-    "mincut": 413
+    "maxflow": 63,
+    "mincut": 1870
   },
   "graphs/dense_er_0.1/graph_49.in": {
     "id": 49,
@@ -569,11 +569,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 50,
-    "m": 239,
+    "m": 260,
     "s": 0,
     "t": 49,
-    "maxflow": 7,
-    "mincut": 588
+    "maxflow": 13,
+    "mincut": 943
   },
   "graphs/dense_er_0.1/graph_46.in": {
     "id": 46,
@@ -581,23 +581,11 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 150,
-    "m": 2244,
+    "m": 2212,
     "s": 0,
     "t": 149,
-    "maxflow": 6775194,
-    "mincut": 12609735
-  },
-  "graphs/dense_er_0.1/graph_51.in": {
-    "id": 51,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "D",
-    "size_class": "medium",
-    "n": 100,
-    "m": 1014,
-    "s": 0,
-    "t": 99,
-    "maxflow": 32,
-    "mincut": 462
+    "maxflow": 5627970,
+    "mincut": 13413646
   },
   "graphs/dense_er_0.1/graph_50.in": {
     "id": 50,
@@ -605,11 +593,23 @@
     "capacity_type": "D",
     "size_class": "medium",
     "n": 100,
-    "m": 986,
+    "m": 1011,
     "s": 0,
     "t": 99,
-    "maxflow": 104,
-    "mincut": 1647
+    "maxflow": 28,
+    "mincut": 690
+  },
+  "graphs/dense_er_0.1/graph_51.in": {
+    "id": 51,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 100,
+    "m": 1030,
+    "s": 0,
+    "t": 99,
+    "maxflow": 558,
+    "mincut": 3841
   },
   "graphs/dense_er_0.1/graph_54.in": {
     "id": 54,
@@ -617,11 +617,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 50,
-    "m": 245,
+    "m": 223,
     "s": 0,
     "t": 49,
-    "maxflow": 1000028,
-    "mincut": 15000024
+    "maxflow": 1000002,
+    "mincut": 2000004
   },
   "graphs/dense_er_0.1/graph_55.in": {
     "id": 55,
@@ -629,23 +629,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 50,
-    "m": 249,
+    "m": 231,
     "s": 0,
     "t": 49,
-    "maxflow": 3000000,
-    "mincut": 4000005
-  },
-  "graphs/dense_er_0.1/graph_47.in": {
-    "id": 47,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "C",
-    "size_class": "large",
-    "n": 225,
-    "m": 5153,
-    "s": 0,
-    "t": 224,
-    "maxflow": 11456504,
-    "mincut": 22269122
+    "maxflow": 2000002,
+    "mincut": 4000008
   },
   "graphs/dense_er_0.1/graph_53.in": {
     "id": 53,
@@ -653,11 +641,23 @@
     "capacity_type": "D",
     "size_class": "large",
     "n": 150,
-    "m": 2215,
+    "m": 2243,
     "s": 0,
     "t": 149,
-    "maxflow": 1577,
-    "mincut": 3927
+    "maxflow": 1480,
+    "mincut": 5577
+  },
+  "graphs/dense_er_0.1/graph_47.in": {
+    "id": 47,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "C",
+    "size_class": "large",
+    "n": 225,
+    "m": 5002,
+    "s": 0,
+    "t": 224,
+    "maxflow": 11486171,
+    "mincut": 20890773
   },
   "graphs/dense_er_0.1/graph_52.in": {
     "id": 52,
@@ -665,11 +665,11 @@
     "capacity_type": "D",
     "size_class": "large",
     "n": 225,
-    "m": 4996,
+    "m": 5047,
     "s": 0,
     "t": 224,
-    "maxflow": 2057,
-    "mincut": 5672
+    "maxflow": 256,
+    "mincut": 2639
   },
   "graphs/dense_er_0.1/graph_56.in": {
     "id": 56,
@@ -677,11 +677,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 150,
-    "m": 2274,
+    "m": 2193,
     "s": 0,
     "t": 149,
-    "maxflow": 5000006,
-    "mincut": 15000012
+    "maxflow": 7000006,
+    "mincut": 17000014
   },
   "graphs/dense_er_0.1/graph_58.in": {
     "id": 58,
@@ -689,11 +689,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 150,
-    "m": 2189,
+    "m": 2308,
     "s": 0,
     "t": 149,
-    "maxflow": 9000005,
-    "mincut": 12000011
+    "maxflow": 5000007,
+    "mincut": 10000016
   },
   "graphs/dense_er_0.1/graph_57.in": {
     "id": 57,
@@ -701,23 +701,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 150,
-    "m": 2326,
+    "m": 2221,
     "s": 0,
     "t": 149,
-    "maxflow": 7000006,
-    "mincut": 18000012
-  },
-  "graphs/dense_er_0.2/graph_60.in": {
-    "id": 60,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "A",
-    "size_class": "small",
-    "n": 60,
-    "m": 715,
-    "s": 0,
-    "t": 59,
-    "maxflow": 61,
-    "mincut": 136
+    "maxflow": 6000008,
+    "mincut": 13000015
   },
   "graphs/dense_er_0.2/graph_61.in": {
     "id": 61,
@@ -725,11 +713,23 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 40,
-    "m": 328,
+    "m": 301,
     "s": 0,
     "t": 39,
-    "maxflow": 40,
-    "mincut": 55
+    "maxflow": 45,
+    "mincut": 113
+  },
+  "graphs/dense_er_0.2/graph_60.in": {
+    "id": 60,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "A",
+    "size_class": "small",
+    "n": 60,
+    "m": 674,
+    "s": 0,
+    "t": 59,
+    "maxflow": 71,
+    "mincut": 171
   },
   "graphs/dense_er_0.2/graph_62.in": {
     "id": 62,
@@ -737,11 +737,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 80,
-    "m": 1216,
+    "m": 1307,
     "s": 0,
     "t": 79,
-    "maxflow": 82,
-    "mincut": 135
+    "maxflow": 79,
+    "mincut": 166
   },
   "graphs/dense_er_0.2/graph_63.in": {
     "id": 63,
@@ -749,11 +749,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 80,
-    "m": 1266,
+    "m": 1286,
     "s": 0,
     "t": 79,
-    "maxflow": 100,
-    "mincut": 177
+    "maxflow": 96,
+    "mincut": 196
   },
   "graphs/dense_er_0.2/graph_66.in": {
     "id": 66,
@@ -761,47 +761,11 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 60,
-    "m": 720,
+    "m": 668,
     "s": 0,
     "t": 59,
-    "maxflow": 5883933,
-    "mincut": 9379883
-  },
-  "graphs/dense_er_0.2/graph_65.in": {
-    "id": 65,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "A",
-    "size_class": "large",
-    "n": 120,
-    "m": 2871,
-    "s": 0,
-    "t": 119,
-    "maxflow": 106,
-    "mincut": 203
-  },
-  "graphs/dense_er_0.2/graph_64.in": {
-    "id": 64,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "A",
-    "size_class": "large",
-    "n": 150,
-    "m": 4350,
-    "s": 0,
-    "t": 149,
-    "maxflow": 152,
-    "mincut": 266
-  },
-  "graphs/dense_er_0.1/graph_59.in": {
-    "id": 59,
-    "graph_type": "dense_er_0.1",
-    "capacity_type": "E",
-    "size_class": "large",
-    "n": 225,
-    "m": 5213,
-    "s": 0,
-    "t": 224,
-    "maxflow": 12000010,
-    "mincut": 27000016
+    "maxflow": 5882228,
+    "mincut": 16292344
   },
   "graphs/dense_er_0.2/graph_67.in": {
     "id": 67,
@@ -809,23 +773,47 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 40,
-    "m": 294,
+    "m": 307,
     "s": 0,
     "t": 39,
-    "maxflow": 5451695,
-    "mincut": 8263405
+    "maxflow": 1822616,
+    "mincut": 3970315
   },
-  "graphs/dense_er_0.2/graph_69.in": {
-    "id": 69,
+  "graphs/dense_er_0.2/graph_65.in": {
+    "id": 65,
     "graph_type": "dense_er_0.2",
-    "capacity_type": "B",
-    "size_class": "medium",
-    "n": 100,
-    "m": 2014,
+    "capacity_type": "A",
+    "size_class": "large",
+    "n": 120,
+    "m": 2815,
     "s": 0,
-    "t": 99,
-    "maxflow": 11307309,
-    "mincut": 17688188
+    "t": 119,
+    "maxflow": 113,
+    "mincut": 285
+  },
+  "graphs/dense_er_0.2/graph_64.in": {
+    "id": 64,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "A",
+    "size_class": "large",
+    "n": 150,
+    "m": 4564,
+    "s": 0,
+    "t": 149,
+    "maxflow": 165,
+    "mincut": 261
+  },
+  "graphs/dense_er_0.1/graph_59.in": {
+    "id": 59,
+    "graph_type": "dense_er_0.1",
+    "capacity_type": "E",
+    "size_class": "large",
+    "n": 225,
+    "m": 5045,
+    "s": 0,
+    "t": 224,
+    "maxflow": 10000008,
+    "mincut": 21000021
   },
   "graphs/dense_er_0.2/graph_68.in": {
     "id": 68,
@@ -833,23 +821,23 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 80,
-    "m": 1225,
+    "m": 1252,
     "s": 0,
     "t": 79,
-    "maxflow": 8503971,
-    "mincut": 11459142
+    "maxflow": 9950853,
+    "mincut": 17265881
   },
-  "graphs/dense_er_0.2/graph_70.in": {
-    "id": 70,
+  "graphs/dense_er_0.2/graph_69.in": {
+    "id": 69,
     "graph_type": "dense_er_0.2",
     "capacity_type": "B",
-    "size_class": "large",
-    "n": 120,
-    "m": 2784,
+    "size_class": "medium",
+    "n": 100,
+    "m": 2005,
     "s": 0,
-    "t": 119,
-    "maxflow": 11976150,
-    "mincut": 20760401
+    "t": 99,
+    "maxflow": 11863248,
+    "mincut": 16630188
   },
   "graphs/dense_er_0.2/graph_72.in": {
     "id": 72,
@@ -857,11 +845,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 60,
-    "m": 683,
+    "m": 716,
     "s": 0,
     "t": 59,
-    "maxflow": 6940959,
-    "mincut": 9928422
+    "maxflow": 4447971,
+    "mincut": 6960418
   },
   "graphs/dense_er_0.2/graph_73.in": {
     "id": 73,
@@ -869,11 +857,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 40,
-    "m": 335,
+    "m": 322,
     "s": 0,
     "t": 39,
-    "maxflow": 3439486,
-    "mincut": 10035043
+    "maxflow": 1570777,
+    "mincut": 3675272
   },
   "graphs/dense_er_0.2/graph_71.in": {
     "id": 71,
@@ -881,11 +869,23 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 120,
-    "m": 2889,
+    "m": 2762,
     "s": 0,
     "t": 119,
-    "maxflow": 11147544,
-    "mincut": 20084980
+    "maxflow": 13035671,
+    "mincut": 20383811
+  },
+  "graphs/dense_er_0.2/graph_70.in": {
+    "id": 70,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "B",
+    "size_class": "large",
+    "n": 120,
+    "m": 2872,
+    "s": 0,
+    "t": 119,
+    "maxflow": 12987200,
+    "mincut": 25862417
   },
   "graphs/dense_er_0.2/graph_74.in": {
     "id": 74,
@@ -893,23 +893,11 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 80,
-    "m": 1276,
+    "m": 1278,
     "s": 0,
     "t": 79,
-    "maxflow": 2866526,
-    "mincut": 12991249
-  },
-  "graphs/dense_er_0.2/graph_75.in": {
-    "id": 75,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "C",
-    "size_class": "medium",
-    "n": 100,
-    "m": 1987,
-    "s": 0,
-    "t": 99,
-    "maxflow": 8703092,
-    "mincut": 17690436
+    "maxflow": 8768930,
+    "mincut": 17293969
   },
   "graphs/dense_er_0.2/graph_78.in": {
     "id": 78,
@@ -917,11 +905,23 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 40,
-    "m": 326,
+    "m": 340,
     "s": 0,
     "t": 39,
-    "maxflow": 25,
-    "mincut": 939
+    "maxflow": 1007,
+    "mincut": 391
+  },
+  "graphs/dense_er_0.2/graph_75.in": {
+    "id": 75,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "C",
+    "size_class": "medium",
+    "n": 100,
+    "m": 1957,
+    "s": 0,
+    "t": 99,
+    "maxflow": 10957419,
+    "mincut": 14505610
   },
   "graphs/dense_er_0.2/graph_79.in": {
     "id": 79,
@@ -929,11 +929,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 60,
-    "m": 741,
+    "m": 719,
     "s": 0,
     "t": 59,
-    "maxflow": 642,
-    "mincut": 3676
+    "maxflow": 1630,
+    "mincut": 1976
   },
   "graphs/dense_er_0.2/graph_80.in": {
     "id": 80,
@@ -941,11 +941,11 @@
     "capacity_type": "D",
     "size_class": "medium",
     "n": 80,
-    "m": 1280,
+    "m": 1238,
     "s": 0,
     "t": 79,
-    "maxflow": 353,
-    "mincut": 1569
+    "maxflow": 436,
+    "mincut": 2719
   },
   "graphs/dense_er_0.2/graph_76.in": {
     "id": 76,
@@ -953,23 +953,11 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 150,
-    "m": 4381,
+    "m": 4448,
     "s": 0,
     "t": 149,
-    "maxflow": 9990766,
-    "mincut": 22999698
-  },
-  "graphs/dense_er_0.2/graph_81.in": {
-    "id": 81,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "D",
-    "size_class": "medium",
-    "n": 80,
-    "m": 1220,
-    "s": 0,
-    "t": 79,
-    "maxflow": 344,
-    "mincut": 1811
+    "maxflow": 13578352,
+    "mincut": 27251814
   },
   "graphs/dense_er_0.2/graph_77.in": {
     "id": 77,
@@ -977,11 +965,23 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 150,
-    "m": 4356,
+    "m": 4458,
     "s": 0,
     "t": 149,
-    "maxflow": 15192816,
-    "mincut": 28619858
+    "maxflow": 15497282,
+    "mincut": 24483470
+  },
+  "graphs/dense_er_0.2/graph_81.in": {
+    "id": 81,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 80,
+    "m": 1337,
+    "s": 0,
+    "t": 79,
+    "maxflow": 1555,
+    "mincut": 1425
   },
   "graphs/dense_er_0.2/graph_84.in": {
     "id": 84,
@@ -989,23 +989,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 40,
-    "m": 312,
+    "m": 329,
     "s": 0,
     "t": 39,
-    "maxflow": 7000005,
-    "mincut": 10000007
-  },
-  "graphs/dense_er_0.2/graph_82.in": {
-    "id": 82,
-    "graph_type": "dense_er_0.2",
-    "capacity_type": "D",
-    "size_class": "large",
-    "n": 120,
-    "m": 2826,
-    "s": 0,
-    "t": 119,
-    "maxflow": 1459,
-    "mincut": 3240
+    "maxflow": 3000008,
+    "mincut": 6000011
   },
   "graphs/dense_er_0.2/graph_85.in": {
     "id": 85,
@@ -1013,23 +1001,23 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 60,
-    "m": 745,
+    "m": 718,
     "s": 0,
     "t": 59,
-    "maxflow": 5000003,
-    "mincut": 8000008
+    "maxflow": 2000006,
+    "mincut": 7000013
   },
-  "graphs/dense_er_0.2/graph_83.in": {
-    "id": 83,
+  "graphs/dense_er_0.2/graph_82.in": {
+    "id": 82,
     "graph_type": "dense_er_0.2",
     "capacity_type": "D",
     "size_class": "large",
-    "n": 150,
-    "m": 4334,
+    "n": 120,
+    "m": 2895,
     "s": 0,
-    "t": 149,
-    "maxflow": 1503,
-    "mincut": 4684
+    "t": 119,
+    "maxflow": 3157,
+    "mincut": 6520
   },
   "graphs/dense_er_0.2/graph_86.in": {
     "id": 86,
@@ -1037,11 +1025,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 80,
-    "m": 1261,
+    "m": 1257,
     "s": 0,
     "t": 79,
-    "maxflow": 9000006,
-    "mincut": 14000015
+    "maxflow": 8000008,
+    "mincut": 12000017
   },
   "graphs/dense_er_0.2/graph_87.in": {
     "id": 87,
@@ -1049,11 +1037,23 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 80,
-    "m": 1269,
+    "m": 1314,
     "s": 0,
     "t": 79,
-    "maxflow": 8000008,
-    "mincut": 9000015
+    "maxflow": 10000008,
+    "mincut": 18000011
+  },
+  "graphs/dense_er_0.2/graph_83.in": {
+    "id": 83,
+    "graph_type": "dense_er_0.2",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 150,
+    "m": 4463,
+    "s": 0,
+    "t": 149,
+    "maxflow": 2567,
+    "mincut": 2590
   },
   "graphs/dense_er_0.3/graph_90.in": {
     "id": 90,
@@ -1061,11 +1061,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 50,
-    "m": 718,
+    "m": 714,
     "s": 0,
     "t": 49,
-    "maxflow": 68,
-    "mincut": 122
+    "maxflow": 77,
+    "mincut": 152
   },
   "graphs/dense_er_0.3/graph_91.in": {
     "id": 91,
@@ -1073,11 +1073,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 30,
-    "m": 248,
+    "m": 255,
     "s": 0,
     "t": 29,
-    "maxflow": 33,
-    "mincut": 86
+    "maxflow": 39,
+    "mincut": 77
   },
   "graphs/dense_er_0.2/graph_88.in": {
     "id": 88,
@@ -1085,11 +1085,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 120,
-    "m": 2781,
+    "m": 2934,
     "s": 0,
     "t": 119,
-    "maxflow": 11000011,
-    "mincut": 17000027
+    "maxflow": 11000015,
+    "mincut": 23000024
   },
   "graphs/dense_er_0.2/graph_89.in": {
     "id": 89,
@@ -1097,11 +1097,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 120,
-    "m": 2847,
+    "m": 2781,
     "s": 0,
     "t": 119,
-    "maxflow": 10000011,
-    "mincut": 19000022
+    "maxflow": 7000013,
+    "mincut": 14000023
   },
   "graphs/dense_er_0.3/graph_92.in": {
     "id": 92,
@@ -1109,11 +1109,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 60,
-    "m": 1079,
+    "m": 1033,
     "s": 0,
     "t": 59,
-    "maxflow": 77,
-    "mincut": 178
+    "maxflow": 83,
+    "mincut": 159
   },
   "graphs/dense_er_0.3/graph_93.in": {
     "id": 93,
@@ -1121,23 +1121,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 60,
-    "m": 1059,
+    "m": 1052,
     "s": 0,
     "t": 59,
-    "maxflow": 108,
-    "mincut": 190
-  },
-  "graphs/dense_er_0.3/graph_96.in": {
-    "id": 96,
-    "graph_type": "dense_er_0.3",
-    "capacity_type": "B",
-    "size_class": "small",
-    "n": 50,
-    "m": 740,
-    "s": 0,
-    "t": 49,
-    "maxflow": 4795710,
-    "mincut": 10920092
+    "maxflow": 74,
+    "mincut": 164
   },
   "graphs/dense_er_0.3/graph_97.in": {
     "id": 97,
@@ -1145,11 +1133,11 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 30,
-    "m": 263,
+    "m": 257,
     "s": 0,
     "t": 29,
-    "maxflow": 4340842,
-    "mincut": 8017542
+    "maxflow": 3472432,
+    "mincut": 8160015
   },
   "graphs/dense_er_0.3/graph_94.in": {
     "id": 94,
@@ -1157,11 +1145,23 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 90,
-    "m": 2383,
+    "m": 2347,
     "s": 0,
     "t": 89,
-    "maxflow": 114,
-    "mincut": 210
+    "maxflow": 109,
+    "mincut": 254
+  },
+  "graphs/dense_er_0.3/graph_96.in": {
+    "id": 96,
+    "graph_type": "dense_er_0.3",
+    "capacity_type": "B",
+    "size_class": "small",
+    "n": 50,
+    "m": 774,
+    "s": 0,
+    "t": 49,
+    "maxflow": 6808115,
+    "mincut": 10461077
   },
   "graphs/dense_er_0.3/graph_95.in": {
     "id": 95,
@@ -1169,11 +1169,11 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 90,
-    "m": 2397,
+    "m": 2390,
     "s": 0,
     "t": 89,
-    "maxflow": 162,
-    "mincut": 242
+    "maxflow": 157,
+    "mincut": 230
   },
   "graphs/dense_er_0.3/graph_98.in": {
     "id": 98,
@@ -1181,11 +1181,11 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 60,
-    "m": 1073,
+    "m": 1025,
     "s": 0,
     "t": 59,
-    "maxflow": 10788727,
-    "mincut": 18158579
+    "maxflow": 5800983,
+    "mincut": 15265862
   },
   "graphs/dense_er_0.3/graph_99.in": {
     "id": 99,
@@ -1193,11 +1193,11 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 80,
-    "m": 1910,
+    "m": 1864,
     "s": 0,
     "t": 79,
-    "maxflow": 8298539,
-    "mincut": 20128170
+    "maxflow": 11992353,
+    "mincut": 22209266
   },
   "graphs/dense_er_0.3/graph_102.in": {
     "id": 102,
@@ -1205,23 +1205,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 50,
-    "m": 709,
+    "m": 766,
     "s": 0,
     "t": 49,
-    "maxflow": 7860514,
-    "mincut": 9084363
-  },
-  "graphs/dense_er_0.3/graph_101.in": {
-    "id": 101,
-    "graph_type": "dense_er_0.3",
-    "capacity_type": "B",
-    "size_class": "large",
-    "n": 90,
-    "m": 2333,
-    "s": 0,
-    "t": 89,
-    "maxflow": 15189592,
-    "mincut": 25284307
+    "maxflow": 7283101,
+    "mincut": 11703827
   },
   "graphs/dense_er_0.3/graph_103.in": {
     "id": 103,
@@ -1229,23 +1217,23 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 50,
-    "m": 726,
+    "m": 729,
     "s": 0,
     "t": 49,
-    "maxflow": 8050275,
-    "mincut": 16149180
+    "maxflow": 7055487,
+    "mincut": 12556408
   },
-  "graphs/dense_er_0.3/graph_100.in": {
-    "id": 100,
+  "graphs/dense_er_0.3/graph_101.in": {
+    "id": 101,
     "graph_type": "dense_er_0.3",
     "capacity_type": "B",
     "size_class": "large",
-    "n": 120,
-    "m": 4283,
+    "n": 90,
+    "m": 2452,
     "s": 0,
-    "t": 119,
-    "maxflow": 17728914,
-    "mincut": 30029857
+    "t": 89,
+    "maxflow": 14410355,
+    "mincut": 23623567
   },
   "graphs/dense_er_0.3/graph_104.in": {
     "id": 104,
@@ -1253,11 +1241,11 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 60,
-    "m": 1015,
+    "m": 1067,
     "s": 0,
     "t": 59,
-    "maxflow": 9642248,
-    "mincut": 14088727
+    "maxflow": 8397978,
+    "mincut": 13571144
   },
   "graphs/dense_er_0.3/graph_105.in": {
     "id": 105,
@@ -1265,35 +1253,23 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 60,
-    "m": 1094,
+    "m": 1099,
     "s": 0,
     "t": 59,
-    "maxflow": 9939273,
-    "mincut": 18923576
+    "maxflow": 9633596,
+    "mincut": 14893259
   },
-  "graphs/dense_er_0.3/graph_108.in": {
-    "id": 108,
+  "graphs/dense_er_0.3/graph_100.in": {
+    "id": 100,
     "graph_type": "dense_er_0.3",
-    "capacity_type": "D",
-    "size_class": "small",
-    "n": 50,
-    "m": 733,
+    "capacity_type": "B",
+    "size_class": "large",
+    "n": 120,
+    "m": 4301,
     "s": 0,
-    "t": 49,
-    "maxflow": 482,
-    "mincut": 5354
-  },
-  "graphs/dense_er_0.3/graph_109.in": {
-    "id": 109,
-    "graph_type": "dense_er_0.3",
-    "capacity_type": "D",
-    "size_class": "small",
-    "n": 50,
-    "m": 736,
-    "s": 0,
-    "t": 49,
-    "maxflow": 1742,
-    "mincut": 4726
+    "t": 119,
+    "maxflow": 16845100,
+    "mincut": 29811343
   },
   "graphs/dense_er_0.3/graph_106.in": {
     "id": 106,
@@ -1301,23 +1277,35 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 90,
-    "m": 2336,
+    "m": 2518,
     "s": 0,
     "t": 89,
-    "maxflow": 13308088,
-    "mincut": 18024974
+    "maxflow": 11927099,
+    "mincut": 22201455
   },
-  "graphs/dense_er_0.3/graph_110.in": {
-    "id": 110,
+  "graphs/dense_er_0.3/graph_108.in": {
+    "id": 108,
     "graph_type": "dense_er_0.3",
     "capacity_type": "D",
-    "size_class": "medium",
-    "n": 60,
-    "m": 1085,
+    "size_class": "small",
+    "n": 50,
+    "m": 704,
     "s": 0,
-    "t": 59,
-    "maxflow": 759,
-    "mincut": 2752
+    "t": 49,
+    "maxflow": 309,
+    "mincut": 1700
+  },
+  "graphs/dense_er_0.3/graph_109.in": {
+    "id": 109,
+    "graph_type": "dense_er_0.3",
+    "capacity_type": "D",
+    "size_class": "small",
+    "n": 50,
+    "m": 721,
+    "s": 0,
+    "t": 49,
+    "maxflow": 1505,
+    "mincut": 3039
   },
   "graphs/dense_er_0.3/graph_107.in": {
     "id": 107,
@@ -1325,11 +1313,23 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 90,
-    "m": 2444,
+    "m": 2433,
     "s": 0,
     "t": 89,
-    "maxflow": 9566334,
-    "mincut": 23568132
+    "maxflow": 12773832,
+    "mincut": 21328173
+  },
+  "graphs/dense_er_0.3/graph_110.in": {
+    "id": 110,
+    "graph_type": "dense_er_0.3",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 60,
+    "m": 1052,
+    "s": 0,
+    "t": 59,
+    "maxflow": 661,
+    "mincut": 1159
   },
   "graphs/dense_er_0.3/graph_114.in": {
     "id": 114,
@@ -1337,11 +1337,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 30,
-    "m": 277,
+    "m": 269,
     "s": 0,
     "t": 29,
-    "maxflow": 3000004,
-    "mincut": 6000008
+    "maxflow": 6000005,
+    "mincut": 12000004
   },
   "graphs/dense_er_0.3/graph_111.in": {
     "id": 111,
@@ -1349,11 +1349,11 @@
     "capacity_type": "D",
     "size_class": "medium",
     "n": 80,
-    "m": 1878,
+    "m": 1895,
     "s": 0,
     "t": 79,
-    "maxflow": 1175,
-    "mincut": 2237
+    "maxflow": 1127,
+    "mincut": 3610
   },
   "graphs/dense_er_0.3/graph_112.in": {
     "id": 112,
@@ -1361,23 +1361,11 @@
     "capacity_type": "D",
     "size_class": "large",
     "n": 90,
-    "m": 2389,
+    "m": 2400,
     "s": 0,
     "t": 89,
-    "maxflow": 602,
-    "mincut": 4133
-  },
-  "graphs/dense_er_0.3/graph_113.in": {
-    "id": 113,
-    "graph_type": "dense_er_0.3",
-    "capacity_type": "D",
-    "size_class": "large",
-    "n": 90,
-    "m": 2441,
-    "s": 0,
-    "t": 89,
-    "maxflow": 2949,
-    "mincut": 3701
+    "maxflow": 2100,
+    "mincut": 5111
   },
   "graphs/dense_er_0.3/graph_115.in": {
     "id": 115,
@@ -1385,11 +1373,23 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 50,
-    "m": 719,
+    "m": 732,
     "s": 0,
     "t": 49,
-    "maxflow": 3000012,
-    "mincut": 11000015
+    "maxflow": 5000007,
+    "mincut": 11000010
+  },
+  "graphs/dense_er_0.3/graph_113.in": {
+    "id": 113,
+    "graph_type": "dense_er_0.3",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 90,
+    "m": 2403,
+    "s": 0,
+    "t": 89,
+    "maxflow": 2235,
+    "mincut": 7631
   },
   "graphs/dense_er_0.3/graph_116.in": {
     "id": 116,
@@ -1397,11 +1397,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 80,
-    "m": 1933,
+    "m": 1890,
     "s": 0,
     "t": 79,
-    "maxflow": 12000009,
-    "mincut": 20000019
+    "maxflow": 10000012,
+    "mincut": 18000023
   },
   "graphs/dense_er_0.3/graph_117.in": {
     "id": 117,
@@ -1409,23 +1409,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 80,
-    "m": 1829,
+    "m": 1983,
     "s": 0,
     "t": 79,
-    "maxflow": 5000012,
-    "mincut": 9000019
-  },
-  "graphs/grid/graph_121.in": {
-    "id": 121,
-    "graph_type": "grid",
-    "capacity_type": "A",
-    "size_class": "small",
-    "n": 64,
-    "m": 112,
-    "s": 0,
-    "t": 63,
-    "maxflow": 6,
-    "mincut": 6
+    "maxflow": 10000009,
+    "mincut": 21000014
   },
   "graphs/grid/graph_120.in": {
     "id": 120,
@@ -1436,20 +1424,20 @@
     "m": 180,
     "s": 0,
     "t": 99,
-    "maxflow": 9,
-    "mincut": 9
+    "maxflow": 8,
+    "mincut": 8
   },
-  "graphs/dense_er_0.3/graph_118.in": {
-    "id": 118,
-    "graph_type": "dense_er_0.3",
-    "capacity_type": "E",
-    "size_class": "large",
-    "n": 90,
-    "m": 2468,
+  "graphs/grid/graph_121.in": {
+    "id": 121,
+    "graph_type": "grid",
+    "capacity_type": "A",
+    "size_class": "small",
+    "n": 64,
+    "m": 112,
     "s": 0,
-    "t": 89,
-    "maxflow": 12000014,
-    "mincut": 22000023
+    "t": 63,
+    "maxflow": 7,
+    "mincut": 7
   },
   "graphs/grid/graph_123.in": {
     "id": 123,
@@ -1460,8 +1448,8 @@
     "m": 264,
     "s": 0,
     "t": 143,
-    "maxflow": 11,
-    "mincut": 11
+    "maxflow": 12,
+    "mincut": 12
   },
   "graphs/grid/graph_122.in": {
     "id": 122,
@@ -1472,8 +1460,20 @@
     "m": 264,
     "s": 0,
     "t": 143,
-    "maxflow": 5,
-    "mincut": 5
+    "maxflow": 10,
+    "mincut": 10
+  },
+  "graphs/dense_er_0.3/graph_118.in": {
+    "id": 118,
+    "graph_type": "dense_er_0.3",
+    "capacity_type": "E",
+    "size_class": "large",
+    "n": 90,
+    "m": 2348,
+    "s": 0,
+    "t": 89,
+    "maxflow": 14000010,
+    "mincut": 24000018
   },
   "graphs/dense_er_0.3/graph_119.in": {
     "id": 119,
@@ -1481,11 +1481,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 90,
-    "m": 2439,
+    "m": 2323,
     "s": 0,
     "t": 89,
-    "maxflow": 13000010,
-    "mincut": 13000023
+    "maxflow": 8000015,
+    "mincut": 18000019
   },
   "graphs/grid/graph_124.in": {
     "id": 124,
@@ -1496,8 +1496,8 @@
     "m": 612,
     "s": 0,
     "t": 323,
-    "maxflow": 10,
-    "mincut": 10
+    "maxflow": 11,
+    "mincut": 11
   },
   "graphs/grid/graph_126.in": {
     "id": 126,
@@ -1508,8 +1508,8 @@
     "m": 180,
     "s": 0,
     "t": 99,
-    "maxflow": 1170066,
-    "mincut": 1170066
+    "maxflow": 614565,
+    "mincut": 614565
   },
   "graphs/grid/graph_127.in": {
     "id": 127,
@@ -1520,20 +1520,8 @@
     "m": 112,
     "s": 0,
     "t": 63,
-    "maxflow": 464611,
-    "mincut": 464611
-  },
-  "graphs/grid/graph_129.in": {
-    "id": 129,
-    "graph_type": "grid",
-    "capacity_type": "B",
-    "size_class": "medium",
-    "n": 225,
-    "m": 420,
-    "s": 0,
-    "t": 224,
-    "maxflow": 614430,
-    "mincut": 614430
+    "maxflow": 849689,
+    "mincut": 849689
   },
   "graphs/grid/graph_125.in": {
     "id": 125,
@@ -1544,8 +1532,8 @@
     "m": 924,
     "s": 0,
     "t": 483,
-    "maxflow": 5,
-    "mincut": 5
+    "maxflow": 6,
+    "mincut": 6
   },
   "graphs/grid/graph_128.in": {
     "id": 128,
@@ -1556,44 +1544,20 @@
     "m": 264,
     "s": 0,
     "t": 143,
-    "maxflow": 898967,
-    "mincut": 898967
+    "maxflow": 1201583,
+    "mincut": 1201583
   },
-  "graphs/grid/graph_132.in": {
-    "id": 132,
-    "graph_type": "grid",
-    "capacity_type": "C",
-    "size_class": "small",
-    "n": 100,
-    "m": 180,
-    "s": 0,
-    "t": 99,
-    "maxflow": 644343,
-    "mincut": 644343
-  },
-  "graphs/grid/graph_133.in": {
-    "id": 133,
-    "graph_type": "grid",
-    "capacity_type": "C",
-    "size_class": "small",
-    "n": 64,
-    "m": 112,
-    "s": 0,
-    "t": 63,
-    "maxflow": 418374,
-    "mincut": 418374
-  },
-  "graphs/grid/graph_130.in": {
-    "id": 130,
+  "graphs/grid/graph_129.in": {
+    "id": 129,
     "graph_type": "grid",
     "capacity_type": "B",
-    "size_class": "large",
-    "n": 484,
-    "m": 924,
+    "size_class": "medium",
+    "n": 225,
+    "m": 420,
     "s": 0,
-    "t": 483,
-    "maxflow": 941714,
-    "mincut": 941714
+    "t": 224,
+    "maxflow": 681667,
+    "mincut": 681667
   },
   "graphs/grid/graph_131.in": {
     "id": 131,
@@ -1604,20 +1568,44 @@
     "m": 612,
     "s": 0,
     "t": 323,
-    "maxflow": 864987,
-    "mincut": 864987
+    "maxflow": 1368151,
+    "mincut": 1368151
   },
-  "graphs/grid/graph_135.in": {
-    "id": 135,
+  "graphs/grid/graph_132.in": {
+    "id": 132,
     "graph_type": "grid",
     "capacity_type": "C",
-    "size_class": "medium",
-    "n": 144,
-    "m": 264,
+    "size_class": "small",
+    "n": 100,
+    "m": 180,
     "s": 0,
-    "t": 143,
-    "maxflow": 525694,
-    "mincut": 525694
+    "t": 99,
+    "maxflow": 539541,
+    "mincut": 539541
+  },
+  "graphs/grid/graph_130.in": {
+    "id": 130,
+    "graph_type": "grid",
+    "capacity_type": "B",
+    "size_class": "large",
+    "n": 484,
+    "m": 924,
+    "s": 0,
+    "t": 483,
+    "maxflow": 701950,
+    "mincut": 701950
+  },
+  "graphs/grid/graph_133.in": {
+    "id": 133,
+    "graph_type": "grid",
+    "capacity_type": "C",
+    "size_class": "small",
+    "n": 64,
+    "m": 112,
+    "s": 0,
+    "t": 63,
+    "maxflow": 565075,
+    "mincut": 565075
   },
   "graphs/grid/graph_134.in": {
     "id": 134,
@@ -1628,32 +1616,20 @@
     "m": 264,
     "s": 0,
     "t": 143,
-    "maxflow": 531563,
-    "mincut": 531563
+    "maxflow": 380179,
+    "mincut": 380179
   },
-  "graphs/grid/graph_139.in": {
-    "id": 139,
+  "graphs/grid/graph_135.in": {
+    "id": 135,
     "graph_type": "grid",
-    "capacity_type": "D",
-    "size_class": "small",
-    "n": 100,
-    "m": 180,
+    "capacity_type": "C",
+    "size_class": "medium",
+    "n": 144,
+    "m": 264,
     "s": 0,
-    "t": 99,
-    "maxflow": 4,
-    "mincut": 4
-  },
-  "graphs/grid/graph_138.in": {
-    "id": 138,
-    "graph_type": "grid",
-    "capacity_type": "D",
-    "size_class": "small",
-    "n": 100,
-    "m": 180,
-    "s": 0,
-    "t": 99,
-    "maxflow": 2,
-    "mincut": 2
+    "t": 143,
+    "maxflow": 1243696,
+    "mincut": 1243696
   },
   "graphs/grid/graph_136.in": {
     "id": 136,
@@ -1664,8 +1640,8 @@
     "m": 924,
     "s": 0,
     "t": 483,
-    "maxflow": 965029,
-    "mincut": 965029
+    "maxflow": 154313,
+    "mincut": 154313
   },
   "graphs/grid/graph_137.in": {
     "id": 137,
@@ -1676,20 +1652,32 @@
     "m": 612,
     "s": 0,
     "t": 323,
-    "maxflow": 235604,
-    "mincut": 235604
+    "maxflow": 895210,
+    "mincut": 895210
   },
-  "graphs/grid/graph_141.in": {
-    "id": 141,
+  "graphs/grid/graph_139.in": {
+    "id": 139,
     "graph_type": "grid",
     "capacity_type": "D",
-    "size_class": "medium",
-    "n": 225,
-    "m": 420,
+    "size_class": "small",
+    "n": 100,
+    "m": 180,
     "s": 0,
-    "t": 224,
-    "maxflow": 5,
-    "mincut": 5
+    "t": 99,
+    "maxflow": 7,
+    "mincut": 7
+  },
+  "graphs/grid/graph_138.in": {
+    "id": 138,
+    "graph_type": "grid",
+    "capacity_type": "D",
+    "size_class": "small",
+    "n": 100,
+    "m": 180,
+    "s": 0,
+    "t": 99,
+    "maxflow": 14,
+    "mincut": 14
   },
   "graphs/grid/graph_140.in": {
     "id": 140,
@@ -1700,8 +1688,20 @@
     "m": 420,
     "s": 0,
     "t": 224,
-    "maxflow": 3,
-    "mincut": 3
+    "maxflow": 7,
+    "mincut": 7
+  },
+  "graphs/grid/graph_141.in": {
+    "id": 141,
+    "graph_type": "grid",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 225,
+    "m": 420,
+    "s": 0,
+    "t": 224,
+    "maxflow": 6,
+    "mincut": 6
   },
   "graphs/grid/graph_142.in": {
     "id": 142,
@@ -1712,20 +1712,8 @@
     "m": 924,
     "s": 0,
     "t": 483,
-    "maxflow": 6,
-    "mincut": 6
-  },
-  "graphs/grid/graph_145.in": {
-    "id": 145,
-    "graph_type": "grid",
-    "capacity_type": "E",
-    "size_class": "small",
-    "n": 100,
-    "m": 180,
-    "s": 0,
-    "t": 99,
-    "maxflow": 9,
-    "mincut": 9
+    "maxflow": 7,
+    "mincut": 7
   },
   "graphs/grid/graph_143.in": {
     "id": 143,
@@ -1736,8 +1724,8 @@
     "m": 924,
     "s": 0,
     "t": 483,
-    "maxflow": 7,
-    "mincut": 7
+    "maxflow": 8,
+    "mincut": 8
   },
   "graphs/grid/graph_144.in": {
     "id": 144,
@@ -1748,8 +1736,20 @@
     "m": 180,
     "s": 0,
     "t": 99,
-    "maxflow": 5,
-    "mincut": 5
+    "maxflow": 8,
+    "mincut": 8
+  },
+  "graphs/grid/graph_145.in": {
+    "id": 145,
+    "graph_type": "grid",
+    "capacity_type": "E",
+    "size_class": "small",
+    "n": 100,
+    "m": 180,
+    "s": 0,
+    "t": 99,
+    "maxflow": 2,
+    "mincut": 2
   },
   "graphs/grid/graph_146.in": {
     "id": 146,
@@ -1760,8 +1760,8 @@
     "m": 420,
     "s": 0,
     "t": 224,
-    "maxflow": 2,
-    "mincut": 2
+    "maxflow": 3,
+    "mincut": 3
   },
   "graphs/grid/graph_147.in": {
     "id": 147,
@@ -1772,8 +1772,8 @@
     "m": 420,
     "s": 0,
     "t": 224,
-    "maxflow": 2,
-    "mincut": 2
+    "maxflow": 9,
+    "mincut": 9
   },
   "graphs/grid/graph_148.in": {
     "id": 148,
@@ -1784,8 +1784,8 @@
     "m": 612,
     "s": 0,
     "t": 323,
-    "maxflow": 2,
-    "mincut": 2
+    "maxflow": 4,
+    "mincut": 4
   },
   "graphs/grid/graph_149.in": {
     "id": 149,
@@ -1796,8 +1796,8 @@
     "m": 924,
     "s": 0,
     "t": 483,
-    "maxflow": 2,
-    "mincut": 2
+    "maxflow": 3,
+    "mincut": 3
   },
   "graphs/layered/graph_151.in": {
     "id": 151,
@@ -1805,11 +1805,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 60,
-    "m": 361,
+    "m": 346,
     "s": 0,
     "t": 59,
-    "maxflow": 35,
-    "mincut": 35
+    "maxflow": 22,
+    "mincut": 22
   },
   "graphs/layered/graph_150.in": {
     "id": 150,
@@ -1817,11 +1817,11 @@
     "capacity_type": "A",
     "size_class": "small",
     "n": 100,
-    "m": 789,
+    "m": 806,
     "s": 0,
     "t": 99,
-    "maxflow": 45,
-    "mincut": 45
+    "maxflow": 36,
+    "mincut": 36
   },
   "graphs/layered/graph_152.in": {
     "id": 152,
@@ -1829,23 +1829,11 @@
     "capacity_type": "A",
     "size_class": "medium",
     "n": 150,
-    "m": 1539,
+    "m": 1554,
     "s": 0,
     "t": 149,
-    "maxflow": 43,
-    "mincut": 43
-  },
-  "graphs/layered/graph_153.in": {
-    "id": 153,
-    "graph_type": "layered",
-    "capacity_type": "A",
-    "size_class": "medium",
-    "n": 240,
-    "m": 3171,
-    "s": 0,
-    "t": 239,
-    "maxflow": 91,
-    "mincut": 91
+    "maxflow": 38,
+    "mincut": 38
   },
   "graphs/layered/graph_156.in": {
     "id": 156,
@@ -1853,11 +1841,23 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 60,
-    "m": 346,
+    "m": 344,
     "s": 0,
     "t": 59,
-    "maxflow": 4689976,
-    "mincut": 4689976
+    "maxflow": 2446638,
+    "mincut": 2446638
+  },
+  "graphs/layered/graph_153.in": {
+    "id": 153,
+    "graph_type": "layered",
+    "capacity_type": "A",
+    "size_class": "medium",
+    "n": 240,
+    "m": 3159,
+    "s": 0,
+    "t": 239,
+    "maxflow": 79,
+    "mincut": 79
   },
   "graphs/layered/graph_157.in": {
     "id": 157,
@@ -1865,23 +1865,11 @@
     "capacity_type": "B",
     "size_class": "small",
     "n": 60,
-    "m": 318,
+    "m": 341,
     "s": 0,
     "t": 59,
-    "maxflow": 2734560,
-    "mincut": 2734560
-  },
-  "graphs/layered/graph_155.in": {
-    "id": 155,
-    "graph_type": "layered",
-    "capacity_type": "A",
-    "size_class": "large",
-    "n": 333,
-    "m": 5509,
-    "s": 0,
-    "t": 332,
-    "maxflow": 61,
-    "mincut": 61
+    "maxflow": 3008367,
+    "mincut": 3008367
   },
   "graphs/layered/graph_158.in": {
     "id": 158,
@@ -1889,11 +1877,11 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 150,
-    "m": 1591,
+    "m": 1587,
     "s": 0,
     "t": 149,
-    "maxflow": 7164200,
-    "mincut": 7164200
+    "maxflow": 5528362,
+    "mincut": 5528362
   },
   "graphs/layered/graph_154.in": {
     "id": 154,
@@ -1901,11 +1889,11 @@
     "capacity_type": "A",
     "size_class": "large",
     "n": 333,
-    "m": 5299,
+    "m": 5499,
     "s": 0,
     "t": 332,
-    "maxflow": 109,
-    "mincut": 109
+    "maxflow": 114,
+    "mincut": 114
   },
   "graphs/layered/graph_159.in": {
     "id": 159,
@@ -1913,11 +1901,23 @@
     "capacity_type": "B",
     "size_class": "medium",
     "n": 150,
-    "m": 1564,
+    "m": 1591,
     "s": 0,
     "t": 149,
-    "maxflow": 6803104,
-    "mincut": 6803104
+    "maxflow": 7694359,
+    "mincut": 7694359
+  },
+  "graphs/layered/graph_155.in": {
+    "id": 155,
+    "graph_type": "layered",
+    "capacity_type": "A",
+    "size_class": "large",
+    "n": 333,
+    "m": 5374,
+    "s": 0,
+    "t": 332,
+    "maxflow": 110,
+    "mincut": 110
   },
   "graphs/layered/graph_162.in": {
     "id": 162,
@@ -1925,11 +1925,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 60,
-    "m": 333,
+    "m": 330,
     "s": 0,
     "t": 59,
-    "maxflow": 1822706,
-    "mincut": 1822706
+    "maxflow": 2161003,
+    "mincut": 2161003
   },
   "graphs/layered/graph_163.in": {
     "id": 163,
@@ -1937,11 +1937,11 @@
     "capacity_type": "C",
     "size_class": "small",
     "n": 100,
-    "m": 794,
+    "m": 827,
     "s": 0,
     "t": 99,
-    "maxflow": 4528881,
-    "mincut": 4528881
+    "maxflow": 3997538,
+    "mincut": 3997538
   },
   "graphs/layered/graph_165.in": {
     "id": 165,
@@ -1949,11 +1949,11 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 150,
-    "m": 1607,
+    "m": 1562,
     "s": 0,
     "t": 149,
-    "maxflow": 6439177,
-    "mincut": 6439177
+    "maxflow": 5903124,
+    "mincut": 5903124
   },
   "graphs/layered/graph_164.in": {
     "id": 164,
@@ -1961,11 +1961,11 @@
     "capacity_type": "C",
     "size_class": "medium",
     "n": 240,
-    "m": 3164,
+    "m": 3152,
     "s": 0,
     "t": 239,
-    "maxflow": 5110480,
-    "mincut": 5110480
+    "maxflow": 4740583,
+    "mincut": 4740583
   },
   "graphs/layered/graph_160.in": {
     "id": 160,
@@ -1973,23 +1973,11 @@
     "capacity_type": "B",
     "size_class": "large",
     "n": 540,
-    "m": 11128,
+    "m": 11055,
     "s": 0,
     "t": 539,
-    "maxflow": 11115554,
-    "mincut": 11115554
-  },
-  "graphs/layered/graph_161.in": {
-    "id": 161,
-    "graph_type": "layered",
-    "capacity_type": "B",
-    "size_class": "large",
-    "n": 540,
-    "m": 11150,
-    "s": 0,
-    "t": 539,
-    "maxflow": 13096327,
-    "mincut": 13096327
+    "maxflow": 11739606,
+    "mincut": 11739606
   },
   "graphs/layered/graph_168.in": {
     "id": 168,
@@ -1997,11 +1985,23 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 100,
-    "m": 768,
+    "m": 785,
     "s": 0,
     "t": 99,
-    "maxflow": 46,
-    "mincut": 46
+    "maxflow": 51,
+    "mincut": 51
+  },
+  "graphs/layered/graph_161.in": {
+    "id": 161,
+    "graph_type": "layered",
+    "capacity_type": "B",
+    "size_class": "large",
+    "n": 540,
+    "m": 11087,
+    "s": 0,
+    "t": 539,
+    "maxflow": 10625743,
+    "mincut": 10625743
   },
   "graphs/layered/graph_169.in": {
     "id": 169,
@@ -2009,47 +2009,11 @@
     "capacity_type": "D",
     "size_class": "small",
     "n": 60,
-    "m": 351,
+    "m": 352,
     "s": 0,
     "t": 59,
-    "maxflow": 28,
-    "mincut": 28
-  },
-  "graphs/layered/graph_170.in": {
-    "id": 170,
-    "graph_type": "layered",
-    "capacity_type": "D",
-    "size_class": "medium",
-    "n": 240,
-    "m": 3256,
-    "s": 0,
-    "t": 239,
-    "maxflow": 842,
-    "mincut": 842
-  },
-  "graphs/layered/graph_171.in": {
-    "id": 171,
-    "graph_type": "layered",
-    "capacity_type": "D",
-    "size_class": "medium",
-    "n": 240,
-    "m": 3138,
-    "s": 0,
-    "t": 239,
-    "maxflow": 3134,
-    "mincut": 3134
-  },
-  "graphs/layered/graph_167.in": {
-    "id": 167,
-    "graph_type": "layered",
-    "capacity_type": "C",
-    "size_class": "large",
-    "n": 540,
-    "m": 11022,
-    "s": 0,
-    "t": 539,
-    "maxflow": 9915208,
-    "mincut": 9915208
+    "maxflow": 26,
+    "mincut": 26
   },
   "graphs/layered/graph_166.in": {
     "id": 166,
@@ -2057,11 +2021,47 @@
     "capacity_type": "C",
     "size_class": "large",
     "n": 540,
-    "m": 11186,
+    "m": 11230,
     "s": 0,
     "t": 539,
-    "maxflow": 7699443,
-    "mincut": 7699443
+    "maxflow": 12632880,
+    "mincut": 12632880
+  },
+  "graphs/layered/graph_167.in": {
+    "id": 167,
+    "graph_type": "layered",
+    "capacity_type": "C",
+    "size_class": "large",
+    "n": 540,
+    "m": 11213,
+    "s": 0,
+    "t": 539,
+    "maxflow": 10853048,
+    "mincut": 10853048
+  },
+  "graphs/layered/graph_171.in": {
+    "id": 171,
+    "graph_type": "layered",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 240,
+    "m": 3188,
+    "s": 0,
+    "t": 239,
+    "maxflow": 391,
+    "mincut": 391
+  },
+  "graphs/layered/graph_170.in": {
+    "id": 170,
+    "graph_type": "layered",
+    "capacity_type": "D",
+    "size_class": "medium",
+    "n": 240,
+    "m": 3143,
+    "s": 0,
+    "t": 239,
+    "maxflow": 775,
+    "mincut": 775
   },
   "graphs/layered/graph_174.in": {
     "id": 174,
@@ -2069,11 +2069,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 60,
-    "m": 309,
+    "m": 337,
     "s": 0,
     "t": 59,
-    "maxflow": 1000008,
-    "mincut": 1000008
+    "maxflow": 2000006,
+    "mincut": 2000006
   },
   "graphs/layered/graph_175.in": {
     "id": 175,
@@ -2081,23 +2081,11 @@
     "capacity_type": "E",
     "size_class": "small",
     "n": 60,
-    "m": 319,
+    "m": 340,
     "s": 0,
     "t": 59,
-    "maxflow": 5,
-    "mincut": 5
-  },
-  "graphs/layered/graph_172.in": {
-    "id": 172,
-    "graph_type": "layered",
-    "capacity_type": "D",
-    "size_class": "large",
-    "n": 333,
-    "m": 5488,
-    "s": 0,
-    "t": 332,
-    "maxflow": 210,
-    "mincut": 210
+    "maxflow": 1000008,
+    "mincut": 1000008
   },
   "graphs/layered/graph_176.in": {
     "id": 176,
@@ -2105,11 +2093,11 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 150,
-    "m": 1569,
+    "m": 1619,
     "s": 0,
     "t": 149,
-    "maxflow": 3000007,
-    "mincut": 3000007
+    "maxflow": 6000007,
+    "mincut": 6000007
   },
   "graphs/layered/graph_177.in": {
     "id": 177,
@@ -2117,11 +2105,23 @@
     "capacity_type": "E",
     "size_class": "medium",
     "n": 150,
-    "m": 1534,
+    "m": 1523,
     "s": 0,
     "t": 149,
-    "maxflow": 3000007,
-    "mincut": 3000007
+    "maxflow": 5000008,
+    "mincut": 5000008
+  },
+  "graphs/layered/graph_172.in": {
+    "id": 172,
+    "graph_type": "layered",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 333,
+    "m": 5456,
+    "s": 0,
+    "t": 332,
+    "maxflow": 1776,
+    "mincut": 1776
   },
   "graphs/path/graph_180.in": {
     "id": 180,
@@ -2171,18 +2171,6 @@
     "maxflow": 1,
     "mincut": 1
   },
-  "graphs/layered/graph_179.in": {
-    "id": 179,
-    "graph_type": "layered",
-    "capacity_type": "E",
-    "size_class": "large",
-    "n": 333,
-    "m": 5413,
-    "s": 0,
-    "t": 332,
-    "maxflow": 9000008,
-    "mincut": 9000008
-  },
   "graphs/path/graph_184.in": {
     "id": 184,
     "graph_type": "path",
@@ -2194,6 +2182,30 @@
     "t": 299,
     "maxflow": 1,
     "mincut": 1
+  },
+  "graphs/layered/graph_179.in": {
+    "id": 179,
+    "graph_type": "layered",
+    "capacity_type": "E",
+    "size_class": "large",
+    "n": 333,
+    "m": 5456,
+    "s": 0,
+    "t": 332,
+    "maxflow": 6000011,
+    "mincut": 6000011
+  },
+  "graphs/layered/graph_173.in": {
+    "id": 173,
+    "graph_type": "layered",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 540,
+    "m": 11173,
+    "s": 0,
+    "t": 539,
+    "maxflow": 2615,
+    "mincut": 2615
   },
   "graphs/path/graph_185.in": {
     "id": 185,
@@ -2216,20 +2228,8 @@
     "m": 49,
     "s": 0,
     "t": 49,
-    "maxflow": 125589,
-    "mincut": 125589
-  },
-  "graphs/layered/graph_173.in": {
-    "id": 173,
-    "graph_type": "layered",
-    "capacity_type": "D",
-    "size_class": "large",
-    "n": 540,
-    "m": 11100,
-    "s": 0,
-    "t": 539,
-    "maxflow": 2564,
-    "mincut": 2564
+    "maxflow": 121099,
+    "mincut": 121099
   },
   "graphs/path/graph_187.in": {
     "id": 187,
@@ -2240,8 +2240,8 @@
     "m": 99,
     "s": 0,
     "t": 99,
-    "maxflow": 105481,
-    "mincut": 105481
+    "maxflow": 100904,
+    "mincut": 100904
   },
   "graphs/path/graph_188.in": {
     "id": 188,
@@ -2252,20 +2252,8 @@
     "m": 499,
     "s": 0,
     "t": 499,
-    "maxflow": 104821,
-    "mincut": 104821
-  },
-  "graphs/path/graph_190.in": {
-    "id": 190,
-    "graph_type": "path",
-    "capacity_type": "B",
-    "size_class": "large",
-    "n": 300,
-    "m": 299,
-    "s": 0,
-    "t": 299,
-    "maxflow": 101048,
-    "mincut": 101048
+    "maxflow": 100339,
+    "mincut": 100339
   },
   "graphs/path/graph_189.in": {
     "id": 189,
@@ -2276,8 +2264,8 @@
     "m": 499,
     "s": 0,
     "t": 499,
-    "maxflow": 101202,
-    "mincut": 101202
+    "maxflow": 100876,
+    "mincut": 100876
   },
   "graphs/path/graph_191.in": {
     "id": 191,
@@ -2288,8 +2276,20 @@
     "m": 299,
     "s": 0,
     "t": 299,
-    "maxflow": 101276,
-    "mincut": 101276
+    "maxflow": 101031,
+    "mincut": 101031
+  },
+  "graphs/path/graph_190.in": {
+    "id": 190,
+    "graph_type": "path",
+    "capacity_type": "B",
+    "size_class": "large",
+    "n": 300,
+    "m": 299,
+    "s": 0,
+    "t": 299,
+    "maxflow": 104887,
+    "mincut": 104887
   },
   "graphs/path/graph_192.in": {
     "id": 192,
@@ -2300,8 +2300,8 @@
     "m": 49,
     "s": 0,
     "t": 49,
-    "maxflow": 17877,
-    "mincut": 17877
+    "maxflow": 1783,
+    "mincut": 1783
   },
   "graphs/path/graph_193.in": {
     "id": 193,
@@ -2312,8 +2312,8 @@
     "m": 99,
     "s": 0,
     "t": 99,
-    "maxflow": 10763,
-    "mincut": 10763
+    "maxflow": 15281,
+    "mincut": 15281
   },
   "graphs/path/graph_194.in": {
     "id": 194,
@@ -2324,8 +2324,8 @@
     "m": 199,
     "s": 0,
     "t": 199,
-    "maxflow": 9100,
-    "mincut": 9100
+    "maxflow": 12417,
+    "mincut": 12417
   },
   "graphs/path/graph_195.in": {
     "id": 195,
@@ -2336,8 +2336,8 @@
     "m": 199,
     "s": 0,
     "t": 199,
-    "maxflow": 5028,
-    "mincut": 5028
+    "maxflow": 165,
+    "mincut": 165
   },
   "graphs/layered/graph_178.in": {
     "id": 178,
@@ -2345,35 +2345,11 @@
     "capacity_type": "E",
     "size_class": "large",
     "n": 540,
-    "m": 11099,
+    "m": 11230,
     "s": 0,
     "t": 539,
-    "maxflow": 6000015,
-    "mincut": 6000015
-  },
-  "graphs/path/graph_196.in": {
-    "id": 196,
-    "graph_type": "path",
-    "capacity_type": "C",
-    "size_class": "large",
-    "n": 750,
-    "m": 749,
-    "s": 0,
-    "t": 749,
-    "maxflow": 2032,
-    "mincut": 2032
-  },
-  "graphs/path/graph_197.in": {
-    "id": 197,
-    "graph_type": "path",
-    "capacity_type": "C",
-    "size_class": "large",
-    "n": 750,
-    "m": 749,
-    "s": 0,
-    "t": 749,
-    "maxflow": 142,
-    "mincut": 142
+    "maxflow": 12000009,
+    "mincut": 12000009
   },
   "graphs/path/graph_198.in": {
     "id": 198,
@@ -2386,6 +2362,30 @@
     "t": 49,
     "maxflow": 1,
     "mincut": 1
+  },
+  "graphs/path/graph_196.in": {
+    "id": 196,
+    "graph_type": "path",
+    "capacity_type": "C",
+    "size_class": "large",
+    "n": 750,
+    "m": 749,
+    "s": 0,
+    "t": 749,
+    "maxflow": 2284,
+    "mincut": 2284
+  },
+  "graphs/path/graph_197.in": {
+    "id": 197,
+    "graph_type": "path",
+    "capacity_type": "C",
+    "size_class": "large",
+    "n": 750,
+    "m": 749,
+    "s": 0,
+    "t": 749,
+    "maxflow": 888,
+    "mincut": 888
   },
   "graphs/path/graph_199.in": {
     "id": 199,
@@ -2435,6 +2435,18 @@
     "maxflow": 1,
     "mincut": 1
   },
+  "graphs/path/graph_203.in": {
+    "id": 203,
+    "graph_type": "path",
+    "capacity_type": "D",
+    "size_class": "large",
+    "n": 300,
+    "m": 299,
+    "s": 0,
+    "t": 299,
+    "maxflow": 1,
+    "mincut": 1
+  },
   "graphs/path/graph_204.in": {
     "id": 204,
     "graph_type": "path",
@@ -2444,18 +2456,6 @@
     "m": 99,
     "s": 0,
     "t": 99,
-    "maxflow": 1,
-    "mincut": 1
-  },
-  "graphs/path/graph_206.in": {
-    "id": 206,
-    "graph_type": "path",
-    "capacity_type": "E",
-    "size_class": "medium",
-    "n": 200,
-    "m": 199,
-    "s": 0,
-    "t": 199,
     "maxflow": 1,
     "mincut": 1
   },
@@ -2471,10 +2471,22 @@
     "maxflow": 1,
     "mincut": 1
   },
-  "graphs/path/graph_203.in": {
-    "id": 203,
+  "graphs/path/graph_206.in": {
+    "id": 206,
     "graph_type": "path",
-    "capacity_type": "D",
+    "capacity_type": "E",
+    "size_class": "medium",
+    "n": 200,
+    "m": 199,
+    "s": 0,
+    "t": 199,
+    "maxflow": 1,
+    "mincut": 1
+  },
+  "graphs/path/graph_208.in": {
+    "id": 208,
+    "graph_type": "path",
+    "capacity_type": "E",
     "size_class": "large",
     "n": 300,
     "m": 299,
@@ -2492,18 +2504,6 @@
     "m": 499,
     "s": 0,
     "t": 499,
-    "maxflow": 1,
-    "mincut": 1
-  },
-  "graphs/path/graph_208.in": {
-    "id": 208,
-    "graph_type": "path",
-    "capacity_type": "E",
-    "size_class": "large",
-    "n": 300,
-    "m": 299,
-    "s": 0,
-    "t": 299,
     "maxflow": 1,
     "mincut": 1
   },

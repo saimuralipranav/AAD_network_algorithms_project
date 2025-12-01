@@ -7,6 +7,41 @@ struct Edge
     ll cap;
     int rev;
 };
+// Push operation: push up to excess[u] along edge e (modifies graph and excess arrays)
+static inline void push_edge(int u, Edge &e, vector<vector<Edge>> &g, vector<ll> &excess, deque<int> &Q, int s, int t)
+{
+    ll d = min(excess[u], e.cap);
+    if (d <= 0)
+        return;
+    e.cap -= d;
+    g[e.to][e.rev].cap += d;
+    excess[u] -= d;
+    excess[e.to] += d;
+    if (excess[e.to] > 0 && e.to != s && e.to != t)
+        Q.push_back(e.to);
+}
+
+// Relabel operation: increase height[u] to one plus minimum neighbor height with residual capacity
+static inline bool relabel_node(int u, vector<vector<Edge>> &g, vector<int> &height, vector<int> &cnt, vector<int> &cur, deque<int> &Q)
+{
+    int minh = INT_MAX;
+    for (auto &e : g[u])
+        if (e.cap > 0)
+            minh = min(minh, height[e.to]);
+    if (minh < INT_MAX)
+    {
+        int oldh = height[u];
+        height[u] = minh + 1;
+        if (oldh >= 0 && oldh < (int)cnt.size())
+            cnt[oldh]--;
+        if (height[u] >= 0 && height[u] < (int)cnt.size())
+            cnt[height[u]]++;
+        cur[u] = 0;
+        Q.push_back(u);
+        return true;
+    }
+    return false;
+}
 int main()
 {
     ios::sync_with_stdio(false);
@@ -51,8 +86,7 @@ int main()
     for (int i = 0; i < n; i++)
         if (i != s && i != t && excess[i] > 0)
             Q.push_back(i);
-    auto push = [&](int u, Edge &e)
-    { ll d = min(excess[u], e.cap); if(d<=0) return; e.cap -= d; g[e.to][e.rev].cap += d; excess[u]-=d; excess[e.to]+=d; if(excess[e.to]>0 && e.to!=s && e.to!=t) Q.push_back(e.to); };
+    // use helper functions push_edge and relabel_node declared above
     while (!Q.empty())
     {
         int u = Q.front();
@@ -65,7 +99,7 @@ int main()
             Edge &e = g[u][i];
             if (e.cap > 0 && height[u] == height[e.to] + 1)
             {
-                push(u, e);
+                push_edge(u, e, g, excess, Q, s, t);
                 pushed = true;
                 if (excess[u] == 0)
                     break;
@@ -74,19 +108,8 @@ int main()
         if (excess[u] == 0)
             continue;
         // relabel
-        int minh = INT_MAX;
-        for (auto &e : g[u])
-            if (e.cap > 0)
-                minh = min(minh, height[e.to]);
-        if (minh < INT_MAX)
-        {
-            int oldh = height[u];
-            height[u] = minh + 1;
-            cnt[oldh]--;
-            cnt[height[u]]++;
-            cur[u] = 0;
-            Q.push_back(u);
-        }
+        // attempt relabel using helper
+        relabel_node(u, g, height, cnt, cur, Q);
     }
     // The total flow into the sink equals its final excess
     ll flow = excess[t];

@@ -15,7 +15,6 @@ ROOT = os.path.dirname(__file__)
 BIN_DIR = os.path.join(ROOT, 'bin')
 
 ALGS = [
-    ('ford_fulkerson','ford_fulkerson'),
     ('edmonds_karp','edmonds_karp'),
     ('dinic','dinic'),
     ('push_relabel','push_relabel')

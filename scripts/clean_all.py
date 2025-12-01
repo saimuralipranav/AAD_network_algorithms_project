@@ -76,6 +76,7 @@ def main(argv=None):
         os.path.join(ROOT, 'best_algorithms_per_capacity.csv'),
         os.path.join(ROOT, 'correctness_summary.csv'),
         os.path.join(ROOT, 'results.csv'),
+        os.path.join(ROOT, 'python_analysis','plots'),
     ]
 
     datasets_graphs_dir = os.path.join(ROOT, 'datasets', 'graphs')

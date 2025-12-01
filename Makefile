@@ -16,7 +16,7 @@ CXX := g++
 CXXFLAGS := -O2 -std=c++17
 SRCDIR := src
 
-SRCS := $(SRCDIR)/dinic.cpp $(SRCDIR)/edmonds_karp.cpp $(SRCDIR)/ford_fulkerson.cpp $(SRCDIR)/push_relabel.cpp $(SRCDIR)/mincut_extractor.cpp
+SRCS := $(SRCDIR)/dinic.cpp $(SRCDIR)/edmonds_karp.cpp $(SRCDIR)/push_relabel.cpp $(SRCDIR)/mincut_extractor.cpp
 TARGETS := $(patsubst $(SRCDIR)/%.cpp,$(BIN)/%$(EXE_EXT),$(SRCS))
 
 .PHONY: all build clean clean-data clean-results clean-all

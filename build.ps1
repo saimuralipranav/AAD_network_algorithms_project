@@ -24,7 +24,7 @@ if (-not $gpp) {
     exit 1
 }
 
-$files = @('dinic.cpp','edmonds_karp.cpp','ford_fulkerson.cpp','push_relabel.cpp','mincut_extractor.cpp')
+$files = @('dinic.cpp','edmonds_karp.cpp','push_relabel.cpp','mincut_extractor.cpp')
 foreach ($f in $files) {
     $srcfile = Join-Path $src $f
     if (-not (Test-Path $srcfile)) { Write-Host "Missing source $srcfile" -ForegroundColor Red; exit 1 }

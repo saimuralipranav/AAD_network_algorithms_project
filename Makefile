@@ -19,22 +19,26 @@ SRCDIR := src
 SRCS := $(SRCDIR)/dinic.cpp $(SRCDIR)/edmonds_karp.cpp $(SRCDIR)/ford_fulkerson.cpp $(SRCDIR)/push_relabel.cpp $(SRCDIR)/mincut_extractor.cpp
 TARGETS := $(patsubst $(SRCDIR)/%.cpp,$(BIN)/%$(EXE_EXT),$(SRCS))
 
-.PHONY: all build run-demo clean
+.PHONY: all build clean clean-data clean-results clean-all
 
 all: build
 
 build: $(TARGETS)
 
 $(BIN):
-	@mkdir -p $(BIN) 2>/dev/null || powershell -Command "if(-Not (Test-Path -Path '$(BIN)')) { New-Item -ItemType Directory -Path '$(BIN' ) }"
+	@mkdir -p $(BIN)
 
 $(BIN)/%$(EXE_EXT): $(SRCDIR)/%.cpp | $(BIN)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-run-demo: build
-	python dataset_generator.py
-	python run_algorithms.py datasets_demo.txt
-	python analyze_results.py
-
 clean:
-	-@rm -f $(BIN)/* 2>/dev/null || del /Q "$(BIN)\*" 2>nul || true
+	rm -f $(BIN)/*
+
+clean-data:
+	rm -rf datasets/graphs/*/*.in datasets/graphs/manifest.json
+
+clean-results:
+	rm -f results.csv avg_runtimes.csv best_algorithms_per_type.csv best_algorithms_per_capacity.csv correctness_summary.csv
+	rm -rf scalability_plots/*
+
+clean-all: clean clean-data clean-results

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Flow Algorithm Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #bfdbfe;
+            font-size: 1.125rem;
+        }
+
+        .info-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(30, 58, 138, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            color: #dbeafe;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .option-grid {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #60a5fa;
+            background: #f9fafb;
+        }
+
+        .option-card.selected-graph {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .option-card.selected-capacity {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .option-card input[type="radio"] {
+            margin-top: 0.25rem;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+
+        .option-content {
+            flex: 1;
+        }
+
+        .option-label {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .option-desc {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:disabled {
+            background: #d1d5db;
+            color: #9ca3af;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .recommendation-header {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendation-header.dinic {
+            background: #3b82f6;
+        }
+
+        .recommendation-header.edmonds-karp {
+            background: #10b981;
+        }
+
+        .recommendation-header.push-relabel {
+            background: #8b5cf6;
+        }
+
+        .rec-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .rec-stats {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .info-box {
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box.blue {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .info-box.gray {
+            background: #f9fafb;
+        }
+
+        .info-box.amber {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+        }
+
+        .info-box-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box.blue .info-box-title {
+            color: #1e3a8a;
+        }
+
+        .info-box.gray .info-box-title {
+            color: #111827;
+        }
+
+        .info-box.amber .info-box-title {
+            color: #78350f;
+        }
+
+        .info-box-content {
+            color: #1e40af;
+        }
+
+        .info-box.amber .info-box-content {
+            color: #92400e;
+        }
+
+        .info-box.gray .info-box-content {
+            color: #374151;
+        }
+
+        .strength-list {
+            list-style: none;
+        }
+
+        .strength-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .strength-item svg {
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .config-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .config-box.blue {
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+        }
+
+        .config-box.green {
+            background: linear-gradient(135deg, #d1fae5 0%, #f0fdf4 100%);
+        }
+
+        .config-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .config-box.blue .config-label {
+            color: #1e40af;
+        }
+
+        .config-box.green .config-label {
+            color: #065f46;
+        }
+
+        .config-value {
+            font-weight: 700;
+        }
+
+        .config-box.blue .config-value {
+            color: #1e3a8a;
+        }
+
+        .config-box.green .config-value {
+            color: #064e3b;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background: #4b5563;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #374151;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: #bfdbfe;
+            font-size: 0.875rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.25rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Max Flow Algorithm Advisor</h1>
+            <p>Get optimal algorithm recommendations based on your graph characteristics</p>
+            <div class="info-badge">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Based on experimental analysis of 210+ benchmark instances</span>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div id="selectionForm">
+                <div class="section">
+                    <label class="section-title">Select Graph Topology</label>
+                    <div class="option-grid">
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'path', 'graph')">
+                            <input type="radio" name="graphType" value="path">
+                            <div class="option-content">
+                                <div class="option-label">Path Graph</div>
+                                <div class="option-desc">Simple directed chain from source to sink</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'grid', 'graph')">
+                            <input type="radio" name="graphType" value="grid">
+                            <div class="option-content">
+                                <div class="option-label">Grid Graph</div>
+                                <div class="option-desc">2D lattice structure with spatial connectivity</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'layered', 'graph')">
+                            <input type="radio" name="graphType" value="layered">
+                            <div class="option-content">
+                                <div class="option-label">Layered Graph</div>
+                                <div class="option-desc">DAG organized into k layers</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'sparse_er', 'graph')">
+                            <input type="radio" name="graphType" value="sparse_er">
+                            <div class="option-content">
+                                <div class="option-label">Sparse ER</div>
+                                <div class="option-desc">Random graph with avg degree ~3</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'dense_er_0.1', 'graph')">
+                            <input type="radio" name="graphType" value="dense_er_0.1">
+                            <div class="option-content">
+                                <div class="option-label">Dense ER (p=0.1)</div>
+                                <div class="option-desc">Random graph with 10% edge probability</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'dense_er_0.2', 'graph')">
+                            <input type="radio" name="graphType" value="dense_er_0.2">
+                            <div class="option-content">
+                                <div class="option-label">Dense ER (p=0.2)</div>
+                                <div class="option-desc">Random graph with 20% edge probability</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="graph" onclick="selectOption(this, 'dense_er_0.3', 'graph')">
+                            <input type="radio" name="graphType" value="dense_er_0.3">
+                            <div class="option-content">
+                                <div class="option-label">Dense ER (p=0.3)</div>
+                                <div class="option-desc">Random graph with 30% edge probability</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <label class="section-title">Select Capacity Distribution</label>
+                    <div class="option-grid">
+                        <label class="option-card" data-type="capacity" onclick="selectOption(this, 'A', 'capacity')">
+                            <input type="radio" name="capacityType" value="A">
+                            <div class="option-content">
+                                <div class="option-label">Type A - Small Uniform</div>
+                                <div class="option-desc">Capacities: 1 to 10</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="capacity" onclick="selectOption(this, 'B', 'capacity')">
+                            <input type="radio" name="capacityType" value="B">
+                            <div class="option-content">
+                                <div class="option-label">Type B - Large Uniform</div>
+                                <div class="option-desc">Capacities: 100K to 1M</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="capacity" onclick="selectOption(this, 'C', 'capacity')">
+                            <input type="radio" name="capacityType" value="C">
+                            <div class="option-content">
+                                <div class="option-label">Type C - Wide Range</div>
+                                <div class="option-desc">Capacities: 1 to 1M (mixed)</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="capacity" onclick="selectOption(this, 'D', 'capacity')">
+                            <input type="radio" name="capacityType" value="D">
+                            <div class="option-content">
+                                <div class="option-label">Type D - Heavy-Tailed</div>
+                                <div class="option-desc">80% small (1-10), 20% large (100K-1M)</div>
+                            </div>
+                        </label>
+                        <label class="option-card" data-type="capacity" onclick="selectOption(this, 'E', 'capacity')">
+                            <input type="radio" name="capacityType" value="E">
+                            <div class="option-content">
+                                <div class="option-label">Type E - Bimodal</div>
+                                <div class="option-desc">Either 1 or 1M with equal probability</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="submitBtn" class="submit-btn" disabled onclick="showResults()">Get Recommendation</button>
+            </div>
+
+            <div id="resultsSection" class="result-section">
+                <div id="recHeader" class="recommendation-header">
+                    <div class="rec-title">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span id="recAlgorithm">Recommended: Dinic</span>
+                    </div>
+                    <div class="rec-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Expected Runtime:</span>
+                            <span class="stat-value" id="recRuntime">2.90 ms</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Complexity:</span>
+                            <span class="stat-value" id="recComplexity" style="font-family: monospace;">O(V*V*E)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box blue">
+                    <div class="info-box-title">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Why this algorithm?
+                    </div>
+                    <div class="info-box-content" id="recReason">
+                        Exploits geometric shortest paths and regular structure
+                    </div>
+                </div>
+
+                <div class="info-box gray">
+                    <div class="info-box-title">Key Strengths</div>
+                    <ul class="strength-list" id="strengthList">
+                        <li class="strength-item">
+                            <svg class="icon" fill="none" stroke="#10b981" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Excellent on structured graphs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-box amber">
+                    <div class="info-box-title">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        Alternative Consideration
+                    </div>
+                    <div class="info-box-content" id="recAlternative">
+                        Push-Relabel also performs well
+                    </div>
+                </div>
+
+                <div class="config-grid">
+                    <div class="config-box blue">
+                        <div class="config-label">Graph Type</div>
+                        <div class="config-value" id="selectedGraph">Grid Graph</div>
+                    </div>
+                    <div class="config-box green">
+                        <div class="config-label">Capacity Type</div>
+                        <div class="config-value" id="selectedCapacity">Type A</div>
+                    </div>
+                </div>
+
+                <button id="resetBtn" class="reset-btn" onclick="resetForm()">Try Another Configuration</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Research by Code Catalysts Team</p>
+            <p>Based on comprehensive benchmarking of Edmonds-Karp, Dinic, and Push-Relabel algorithms</p>
+        </div>
+    </div>
+
+    <script>
+        var selectedGraph = "";
+        var selectedCapacity = "";
+        
+        var graphData = {
+            path: "Path Graph",
+            grid: "Grid Graph",
+            layered: "Layered Graph",
+            sparse_er: "Sparse ER",
+            "dense_er_0.1": "Dense ER (p=0.1)",
+            "dense_er_0.2": "Dense ER (p=0.2)",
+            "dense_er_0.3": "Dense ER (p=0.3)"
+        };
+        
+        var recData = {
+            path: ["Edmonds-Karp", 2.65, "Minimal structural complexity - all algorithms perform similarly", "Any algorithm works well"],
+            grid: ["Dinic", 2.90, "Exploits geometric shortest paths and regular structure", "Push-Relabel also performs well"],
+            layered: ["Dinic", 5.71, "Ideal case - layer structure matches level graph construction", "Designed for this topology"],
+            sparse_er: ["Dinic", 2.76, "Best all-purpose option for sparse graphs", "Push-Relabel is competitive"],
+            "dense_er_0.1": ["Dinic", 4.56, "Balances performance as density increases", "Push-Relabel gains advantage at higher density"],
+            "dense_er_0.2": ["Dinic", 4.26, "Efficient on moderately dense graphs", "Push-Relabel becomes more competitive"],
+            "dense_er_0.3": ["Dinic", 4.20, "Push-Relabel dominates at very high density (5-10x speedup)", "Consider Push-Relabel for production"]
+        };
+        
+        var algoData = {
+            Dinic: ["O(V*V*E)", "dinic", ["Excellent on structured graphs", "Near-linear on layered graphs", "Best all-purpose choice"]],
+            "Edmonds-Karp": ["O(V*E*E)", "edmonds-karp", ["Guaranteed polynomial time", "Simple implementation", "Predictable behavior"]],
+            "Push-Relabel": ["O(V*V*E)", "push-relabel", ["Fastest on dense graphs", "Local operations", "5-10x speedup on high density"]]
+        };
+        
+        function selectOption(card, value, type) {
+            var allCards = document.querySelectorAll('[data-type="' + type + '"]');
+            for (var i = 0; i < allCards.length; i++) {
+                if (type === "graph") {
+                    allCards[i].classList.remove("selected-graph");
+                } else {
+                    allCards[i].classList.remove("selected-capacity");
+                }
+            }
+            
+            if (type === "graph") {
+                card.classList.add("selected-graph");
+                selectedGraph = value;
+            } else {
+                card.classList.add("selected-capacity");
+                selectedCapacity = value;
+            }
+            
+            if (selectedGraph && selectedCapacity) {
+                document.getElementById("submitBtn").disabled = false;
+            }
+        }
+        
+        function showResults() {
+            var rec = recData[selectedGraph];
+            var algo = algoData[rec[0]];
+            
+            document.getElementById("recHeader").className = "recommendation-header " + algo[1];
+            document.getElementById("recAlgorithm").textContent = "Recommended: " + rec[0];
+            document.getElementById("recRuntime").textContent = rec[1].toFixed(2) + " ms";
+            document.getElementById("recComplexity").textContent = algo[0];
+            document.getElementById("recReason").textContent = rec[2];
+            document.getElementById("recAlternative").textContent = rec[3];
+            
+            var html = "";
+            for (var i = 0; i < algo[2].length; i++) {
+                html += '<li class="strength-item">';
+                html += '<svg class="icon" fill="none" stroke="#10b981" viewBox="0 0 24 24">';
+                html += '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+                html += '</svg><span>' + algo[2][i] + '</span></li>';
+            }
+            document.getElementById("strengthList").innerHTML = html;
+            
+            document.getElementById("selectedGraph").textContent = graphData[selectedGraph];
+            document.getElementById("selectedCapacity").textContent = "Type " + selectedCapacity;
+            
+            document.getElementById("selectionForm").className = "hidden";
+            document.getElementById("resultsSection").className = "result-section active";
+        }
+        
+        function resetForm() {
+            selectedGraph = "";
+            selectedCapacity = "";
+            
+            var radios = document.querySelectorAll('input[type="radio"]');
+            for (var i = 0; i < radios.length; i++) {
+                radios[i].checked = false;
+            }
+            
+            var cards = document.querySelectorAll(".option-card");
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove("selected-graph");
+                cards[i].classList.remove("selected-capacity");
+            }
+            
+            document.getElementById("submitBtn").disabled = true;
+            document.getElementById("selectionForm").className = "";
+            document.getElementById("resultsSection").className = "result-section";
+        }
+    </script>
+</body>
+</html>
